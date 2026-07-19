@@ -12,6 +12,7 @@ export function LanguageSwitcher() {
   return (
     <button
       type="button"
+      data-control-id="global-language-toggle"
       className="inline-flex min-h-9 items-center gap-2 rounded border border-white/20 bg-black/55 px-3 text-xs text-white"
       aria-label={t("racer.languageAction")}
       onClick={() => void changeLocale(nextLocale)}

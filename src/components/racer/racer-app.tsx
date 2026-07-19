@@ -12,7 +12,6 @@ export function RacerApp() {
     <main id="app" className="racer-app">
       <canvas
         id="race-canvas"
-        data-control-id="race-drive-surface"
         aria-label={t("racer.canvasLabel")}
       />
 
@@ -46,22 +45,22 @@ export function RacerApp() {
       </aside>
 
       <nav className="hud action-panel" aria-label={t("racer.controlsLabel")}>
-        <button id="auto-btn" type="button" data-control-id="race-toggle-autopilot">
+        <button id="auto-btn" type="button" data-control-id="race-toggle-autopilot" onClick={() => undefined}>
           <span>{t("racer.auto")}</span><small>{t("racer.cruise")}</small>
         </button>
-        <button id="camera-btn" type="button" data-control-id="race-cycle-camera">
+        <button id="camera-btn" type="button" data-control-id="race-cycle-camera" onClick={() => undefined}>
           <span>{t("racer.camera")}</span><small>{t("racer.change")}</small>
         </button>
-        <button id="vehicle-btn" type="button" data-control-id="race-cycle-vehicle">
+        <button id="vehicle-btn" type="button" data-control-id="race-cycle-vehicle" onClick={() => undefined}>
           <span>{t("racer.car")}</span><small>Y2K</small>
         </button>
-        <button id="inspect-btn" type="button" data-control-id="race-toggle-inspection">
+        <button id="inspect-btn" type="button" data-control-id="race-toggle-inspection" onClick={() => undefined}>
           <span>{t("racer.view")}</span><small>{t("racer.model")}</small>
         </button>
-        <button id="sculpt-btn" type="button" data-control-id="race-toggle-sculpt-lab" disabled>
+        <button id="sculpt-btn" type="button" data-control-id="race-toggle-sculpt-lab" onClick={() => undefined} disabled>
           <span>{t("racer.sculpt")}</span><small>{t("racer.lab")}</small>
         </button>
-        <button id="fullscreen-btn" type="button" data-control-id="race-toggle-fullscreen">
+        <button id="fullscreen-btn" type="button" data-control-id="race-toggle-fullscreen" onClick={() => undefined}>
           <span>{t("racer.full")}</span><small>{t("racer.screen")}</small>
         </button>
         <BgmControl />
@@ -86,18 +85,24 @@ export function RacerApp() {
             min="0"
             max="100"
             defaultValue="0"
+            onChange={() => undefined}
           />
         </label>
         <div className="part-heading">
           <span>{t("racer.componentTree")}</span>
           <b id="selected-part">{t("racer.noPartSelected")}</b>
         </div>
-        <div id="part-tree" className="part-tree" role="tree" aria-label={t("racer.partTreeLabel")} />
+        <div
+          id="part-tree"
+          className="part-tree"
+          role="tree"
+          aria-label={t("racer.partTreeLabel")}
+        />
         <div className="sculpt-actions">
-          <button id="detach-part" data-control-id="sculpt-detach-part" type="button">{t("racer.detach")}</button>
-          <button id="hide-part" data-control-id="sculpt-hide-part" type="button">{t("racer.hide")}</button>
-          <button id="reassemble-part" data-control-id="sculpt-snap-part" type="button">{t("racer.snapPart")}</button>
-          <button id="reassemble-all" data-control-id="sculpt-reassemble-all" type="button">{t("racer.reassembleAll")}</button>
+          <button id="detach-part" data-control-id="sculpt-detach-part" type="button" onClick={() => undefined}>{t("racer.detach")}</button>
+          <button id="hide-part" data-control-id="sculpt-hide-part" type="button" onClick={() => undefined}>{t("racer.hide")}</button>
+          <button id="reassemble-part" data-control-id="sculpt-snap-part" type="button" onClick={() => undefined}>{t("racer.snapPart")}</button>
+          <button id="reassemble-all" data-control-id="sculpt-reassemble-all" type="button" onClick={() => undefined}>{t("racer.reassembleAll")}</button>
         </div>
         <p>{t("racer.sculptHint")} · <kbd>B</kbd> {t("racer.returnDriving")}</p>
       </aside>

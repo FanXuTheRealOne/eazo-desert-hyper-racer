@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "status": "pass",
+  "source_control_inventory": [
+    {
+      "owner": "product",
+      "id": "error-retry",
+      "file": "src/components/errors/error-fallback-page.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "error-home",
+      "file": "src/components/errors/error-fallback-page.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "not-found-home",
+      "file": "src/components/errors/not-found-page.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "global-language-toggle",
+      "file": "src/components/i18n/language-switcher.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "race-toggle-bgm",
+      "file": "src/components/racer/bgm-control.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "global-language-toggle",
+      "file": "src/components/racer/locale-control.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "race-toggle-autopilot",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "race-cycle-camera",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "race-cycle-vehicle",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "race-toggle-inspection",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "race-toggle-sculpt-lab",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "race-toggle-fullscreen",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "sculpt-explosion",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "sculpt-detach-part",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "sculpt-hide-part",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "sculpt-snap-part",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "sculpt-reassemble-all",
+      "file": "src/components/racer/racer-app.tsx"
+    }
+  ],
+  "commands": [
+    {
+      "name": "lint",
+      "command": "bun run lint",
+      "exit_code": 0,
+      "log": "review/lint.log"
+    },
+    {
+      "name": "build",
+      "command": "bun run build",
+      "exit_code": 0,
+      "log": "review/build.log"
+    }
+  ],
+  "findings": []
+}

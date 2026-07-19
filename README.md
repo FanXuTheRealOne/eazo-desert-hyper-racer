@@ -1,21 +1,30 @@
-# SOL Y2K Hyper Racer
+# Eazo Desert Hyper Racer
 
-基于 Three.js 的实时 3D 高概念赛车演示。赛车依据项目中指定的俯视参考与三视图，以程序化网格重建；不是 2D 贴片。
+基于 Eazo Creator 官方 Next.js 模板和 Three.js 的实时 3D 赛车体验。原项目的程序化车型、沙漠赛道、驾驶物理、镜头、Sculpt Lab 拆解系统与测试接口均保持不变，并补充了 Eazo 品牌入口、双语切换、用户控制的氛围声和移动端安全区适配。
 
-## 运行
+## 技术栈
+
+- Next.js 16、React 19、TypeScript、Tailwind CSS 4
+- `@eazo/sdk`、EazoProvider、Eazo 国际化和用户同步
+- Three.js 程序化建模与后处理，不依赖 GLB、FBX 或 OBJ
+- Bun 依赖管理、测试和构建
+
+## 本地运行
 
 ```bash
-npm install
-npm run dev
+bun install
+cp .env.example .env
+bun run dev
 ```
 
-默认打开 Vite 给出的本地地址。页面加载后会自动以高速巡航，让车轮、悬挂、赛道和速度特效立即动起来。
+在 `.env` 中配置 Creator 提供的 `NEXT_PUBLIC_EAZO_APP_ID`、`NEXT_PUBLIC_EAZO_API_BASE_URL` 和 `NEXT_PUBLIC_EAZO_CREATOR_ORIGIN`。页面加载后会以自动巡航启动；背景声音默认关闭，必须由用户手动开启。
 
-生产构建：
+生产检查：
 
 ```bash
-npm run build
-npm run preview
+bun run test
+bun run lint
+bun run build
 ```
 
 ## 操作
@@ -73,3 +82,11 @@ Sculpt Lab 支持爆炸视图、语义零件树、点击选择、拖拽移动、
 - `window.enterSculptLab()` / `window.leaveSculptLab()`：进入或退出拆解模式
 - `window.setSculptExplosion(amount)`：设置 `0..1` 的确定性爆炸比例
 - `window.resetRace()`：重置驾驶状态
+
+## Eazo 适配
+
+- 保留官方模板的 `EazoProvider`、国际化初始化、用户同步和错误边界
+- 顶部显示 Eazo SDK 官方 Creator handoff，并在产品 HUD 中显示 Eazo Edition 品牌
+- Header、Footer、操作栏和 Sculpt Lab 同时使用 `100dvh` 与四边 `safe-area-inset-*`
+- `design/interaction-map.json` 记录静态产品控件；Three.js 画布手势与动态生成的零件树由运行时和浏览器回归脚本验证
+- `scripts/verify-racer.mjs` 覆盖桌面、手机竖屏和手机横屏的主要交互、控制区边界与非空 WebGL 画布

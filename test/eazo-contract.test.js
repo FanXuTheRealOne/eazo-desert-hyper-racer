@@ -18,6 +18,9 @@ test('every mapped Eazo control has a literal implementation marker', async () =
     'src/components/racer/racer-app.tsx',
     'src/components/racer/locale-control.tsx',
     'src/components/racer/bgm-control.tsx',
+    'src/components/errors/error-fallback-page.tsx',
+    'src/components/errors/not-found-page.tsx',
+    'src/components/i18n/language-switcher.tsx',
     'src/features/racer/runtime/main.js',
   ].map((path) => readFile(new URL(path, root), 'utf8')));
   const combined = sources.join('\n');

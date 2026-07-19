@@ -31,6 +31,7 @@ export function NotFoundPage() {
 
         <Link
           href="/"
+          data-control-id="not-found-home"
           className={cn(
             buttonVariants({ size: "lg" }),
             "mt-8 min-w-[10rem] gap-2",

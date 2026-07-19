@@ -2,17 +2,6 @@
   "schema_version": "1.0",
   "controls": [
     {
-      "id": "race-drive-surface",
-      "screen": "raceway",
-      "control_type": "gesture_surface",
-      "label": { "en-US": "Drive surface", "zh-CN": "驾驶区域" },
-      "feature_id": "race-simulation",
-      "action": "Steer and apply throttle or braking with pointer and touch gestures",
-      "destination": "raceway:running",
-      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
-      "acceptance": "Pointer and touch gestures update the existing steering and pedal inputs"
-    },
-    {
       "id": "race-toggle-autopilot",
       "screen": "raceway",
       "control_type": "button",
@@ -90,17 +79,6 @@
       "acceptance": "All detachable parts move continuously between assembled and exploded positions"
     },
     {
-      "id": "sculpt-part-select",
-      "screen": "raceway",
-      "control_type": "tree_item",
-      "label": { "en-US": "Select component", "zh-CN": "选择组件" },
-      "feature_id": "sculpt-lab",
-      "action": "Select one semantic part from the component tree",
-      "destination": "raceway:sculpting",
-      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
-      "acceptance": "The matching mesh and tree row become selected"
-    },
-    {
       "id": "sculpt-detach-part",
       "screen": "raceway",
       "control_type": "button",
@@ -165,6 +143,39 @@
       "destination": "raceway:running",
       "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
       "acceptance": "Audio starts only after activation and stops immediately when toggled off"
+    },
+    {
+      "id": "error-retry",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Try again", "zh-CN": "重试" },
+      "feature_id": "race-simulation",
+      "action": "Retry rendering the racer after an application error",
+      "destination": "raceway:loading",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "loading" },
+      "acceptance": "The Next.js error boundary retries the racer route"
+    },
+    {
+      "id": "error-home",
+      "screen": "raceway",
+      "control_type": "link",
+      "label": { "en-US": "Back to home", "zh-CN": "返回首页" },
+      "feature_id": "race-simulation",
+      "action": "Return from the generic error page to the raceway",
+      "destination": "raceway:loading",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "loading" },
+      "acceptance": "The root racer route loads"
+    },
+    {
+      "id": "not-found-home",
+      "screen": "raceway",
+      "control_type": "link",
+      "label": { "en-US": "Back to home", "zh-CN": "返回首页" },
+      "feature_id": "race-simulation",
+      "action": "Return from a missing route to the raceway",
+      "destination": "raceway:loading",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "loading" },
+      "acceptance": "The root racer route loads"
     }
   ]
 }

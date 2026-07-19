@@ -38,6 +38,13 @@ started = true;
 
 const canvas = document.querySelector('#race-canvas');
 if (!canvas) throw new Error('Racer canvas is not mounted');
+function getViewportSize() {
+  return {
+    width: Math.max(1, canvas.clientWidth || window.innerWidth),
+    height: Math.max(1, canvas.clientHeight || window.innerHeight),
+  };
+}
+const initialViewport = getViewportSize();
 const query = new URLSearchParams(window.location.search);
 const testMode = query.get('test') === '1';
 const requestedStudio = query.get('studio') === '1';
@@ -52,7 +59,7 @@ const renderer = new THREE.WebGLRenderer({
   alpha: false,
 });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
-renderer.setSize(window.innerWidth, window.innerHeight, false);
+renderer.setSize(initialViewport.width, initialViewport.height, false);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -69,7 +76,7 @@ scene.environmentIntensity = 0.58;
 roomEnvironment.dispose();
 pmrem.dispose();
 
-const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.05, 900);
+const camera = new THREE.PerspectiveCamera(48, initialViewport.width / initialViewport.height, 0.05, 900);
 camera.position.set(0, 2.7, 8.3);
 
 const orthoCamera = new THREE.OrthographicCamera(-4.5, 4.5, 2.5, -2.5, 0.05, 100);
@@ -115,7 +122,7 @@ scene.add(studioFloor);
 
 const renderPass = new RenderPass(scene, camera);
 const bloomPass = new UnrealBloomPass(
-  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  new THREE.Vector2(initialViewport.width, initialViewport.height),
   0.18,
   0.62,
   0.83,
@@ -307,7 +314,8 @@ function updateGameplayCamera(delta) {
 }
 
 function configureStudioCamera(view = studioViews[studioViewIndex]) {
-  const aspect = Math.max(0.5, window.innerWidth / window.innerHeight);
+  const { width, height } = getViewportSize();
+  const aspect = Math.max(0.5, width / height);
   if (view === 'reference') {
     camera.aspect = aspect;
     camera.fov = 35;
@@ -389,7 +397,6 @@ function refreshSculptUI() {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.partId = part.id;
-    button.setAttribute('data-control-id', 'sculpt-part-select');
     button.setAttribute('role', 'treeitem');
     button.classList.toggle('is-selected', part.id === sculptLab.state.selectedId);
     button.classList.toggle('is-detached', !part.attached || !part.visible);
@@ -538,8 +545,7 @@ function animate(now) {
 }
 
 function onResize() {
-  const width = window.innerWidth;
-  const height = window.innerHeight;
+  const { width, height } = getViewportSize();
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.8));
   renderer.setSize(width, height, false);
   composer.setSize(width, height);
@@ -549,6 +555,7 @@ function onResize() {
 }
 
 window.addEventListener('resize', onResize);
+new ResizeObserver(onResize).observe(canvas);
 window.addEventListener('keydown', (event) => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(event.code)) event.preventDefault();
   if (!event.repeat) {

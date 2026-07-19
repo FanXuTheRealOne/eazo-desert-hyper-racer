@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "status": "pass",
+  "command": "PLAYWRIGHT_CHROMIUM_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' node scripts/verify-racer.mjs",
+  "desktop": {
+    "initial_vehicle": "toyota8",
+    "sculpt_part_count": 30,
+    "safety_detach_blocked_exit": true,
+    "final_vehicle": "endurance50",
+    "final_camera": "trackside",
+    "language_cycle": ["zh-CN", "en-US"],
+    "bgm_cycle": ["on", "off"],
+    "console_errors": [],
+    "failed_responses": []
+  },
+  "mobile": [
+    {
+      "viewport": "390x844",
+      "controls_inside_viewport": true,
+      "controls_overlap": false,
+      "canvas_inside_viewport": true
+    },
+    {
+      "viewport": "844x390",
+      "controls_inside_viewport": true,
+      "controls_overlap": false,
+      "canvas_inside_viewport": true
+    }
+  ],
+  "canvas_signal": {
+    "y_min": 16,
+    "y_average": 119.67,
+    "y_max": 235,
+    "nonblank": true
+  },
+  "screenshots": [
+    "/tmp/eazo-racer-desktop.png",
+    "/tmp/eazo-racer-portrait.png",
+    "/tmp/eazo-racer-landscape.png",
+    "/tmp/eazo-racer-canvas.png"
+  ]
+}
