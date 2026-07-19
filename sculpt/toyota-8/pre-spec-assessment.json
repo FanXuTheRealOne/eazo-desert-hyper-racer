@@ -1,0 +1,198 @@
+{
+  "targetName": "Toyota 8 Endurance Prototype",
+  "sourceImage": "public/reference/toyota-8-reference.png",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "hard-surface mechanical endurance prototype",
+      "formLanguage": [
+        "long-low aerodynamic body",
+        "layered composite shell",
+        "enclosed wheel fenders",
+        "precise aero edges and deep cooling channels"
+      ],
+      "structureKind": [
+        "compound object",
+        "layered shell",
+        "repeated running-gear modules",
+        "articulated detachable assembly"
+      ],
+      "motionPotential": [
+        "whole-object driving transform",
+        "steering and wheel spin",
+        "suspension compression",
+        "detachable panel manipulation",
+        "deterministic exploded reassembly"
+      ],
+      "materialFamilies": [
+        "clearcoated composite",
+        "exposed carbon fiber",
+        "machined metal",
+        "rubber",
+        "glass-like canopy",
+        "emissive lighting"
+      ],
+      "notes": "Reference is a clean front-left three-quarter studio image of Toyota number 8. Rear, underside, right side, suspension hard points, and powertrain packaging require conservative inference."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 3,
+        "componentCount": 3,
+        "hierarchyDepth": 3,
+        "repetitionDensity": 2,
+        "materialLayerCount": 3,
+        "localDetailDensity": 3,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 3
+      },
+      "estimatedCounts": {
+        "macroComponents": 7,
+        "mesoComponents": 24,
+        "microFeatureGroups": 18,
+        "materialLayers": 8,
+        "repetitionSystems": 4
+      },
+      "reasoning": [
+        "The identity depends on the relationship between the low monocoque, four crowned fenders, teardrop canopy, side-pod undercuts, dorsal fin, and rear wing.",
+        "Four running-gear corners repeat wheel, brake, hub, upright, and suspension-link systems but must remain independently detachable.",
+        "Reference-grade material readability needs distinct clearcoat, carbon weave, machined metal, brake steel, rubber, glass, and emissive responses.",
+        "Precision exploded manipulation requires stable pivots, sockets, colliders, safety-critical flags, and exact local-transform restoration."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "A complex specification is required because silhouette fidelity, layered aero structure, repeated running gear, premium PBR response, and reversible detachment all contribute directly to the requested result."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "sourceImage": "public/reference/toyota-8-reference.png"
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The reference three-quarter render reads as Toyota number 8 through its long-low silhouette, enclosed fenders, blade headlights, canopy/roof intake, dorsal fin, broad rear wing, and red-white livery.",
+      "The model drives with steering, wheel spin, suspension compression, pitch, and roll while preserving the current race runtime APIs.",
+      "Sculpt Lab can explode, select, detach, manipulate, hide, and magnetically reassemble registered parts without local-transform drift.",
+      "Neutral, grazing, and reference lighting distinguish red clearcoat, white composite, exposed carbon, machined metal, rubber, canopy glass, brake steel, and lights."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 7,
+      "mesoComponents": 18,
+      "microFeatureGroups": 12,
+      "materialLayers": 7,
+      "repetitionSystems": 3,
+      "reviewViewpoints": 8
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity."
+    ]
+  },
+  "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec."
+}

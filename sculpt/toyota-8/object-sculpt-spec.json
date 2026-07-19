@@ -1,0 +1,3523 @@
+{
+  "targetName": "Toyota 8 Endurance Prototype",
+  "targetId": "toyota-8-endurance-prototype",
+  "schemaVersion": "2.0",
+  "terminologyProfile": {
+    "domain": "real-time procedural Three.js asset",
+    "geometryTerms": [
+      "silhouette",
+      "topology",
+      "primitive",
+      "bevel",
+      "chamfer",
+      "taper",
+      "bend",
+      "boolean cut",
+      "edge loop",
+      "surface normal",
+      "displacement"
+    ],
+    "materialTerms": [
+      "albedo",
+      "baseColor",
+      "roughness",
+      "metalness",
+      "normal map",
+      "bump map",
+      "ambient occlusion",
+      "cavity dirt",
+      "edge wear",
+      "clearcoat"
+    ],
+    "lightingTerms": [
+      "key light",
+      "fill light",
+      "rim light",
+      "HDRI/environment reflection",
+      "contact shadow"
+    ],
+    "descriptionRule": "Use measurable 3D graphics terms. Avoid vague words unless they are paired with concrete geometry/material/shader parameters."
+  },
+  "sourceImage": "public/reference/toyota-8-reference.png",
+  "suitability": "conditional",
+  "scores": {
+    "object_isolation": 3,
+    "silhouette_readability": 3,
+    "depth_inference": 2,
+    "primitive_decomposition": 3,
+    "material_procedurality": 3,
+    "occlusion_risk": 2,
+    "interaction_fit": 3
+  },
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "hard-surface mechanical endurance prototype",
+      "formLanguage": [
+        "long-low aerodynamic body",
+        "layered composite shell",
+        "enclosed wheel fenders",
+        "precise aero edges and deep cooling channels"
+      ],
+      "structureKind": [
+        "compound object",
+        "layered shell",
+        "repeated running-gear modules",
+        "articulated detachable assembly"
+      ],
+      "motionPotential": [
+        "whole-object driving transform",
+        "steering and wheel spin",
+        "suspension compression",
+        "detachable panel manipulation",
+        "deterministic exploded reassembly"
+      ],
+      "materialFamilies": [
+        "clearcoated composite",
+        "exposed carbon fiber",
+        "machined metal",
+        "rubber",
+        "glass-like canopy",
+        "emissive lighting"
+      ],
+      "notes": "Reference is a clean front-left three-quarter studio image of Toyota number 8. Rear, underside, right side, suspension hard points, and powertrain packaging require conservative inference."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 3,
+        "componentCount": 3,
+        "hierarchyDepth": 3,
+        "repetitionDensity": 2,
+        "materialLayerCount": 3,
+        "localDetailDensity": 3,
+        "occlusionRisk": 2,
+        "actionReadinessNeed": 3
+      },
+      "estimatedCounts": {
+        "macroComponents": 7,
+        "mesoComponents": 24,
+        "microFeatureGroups": 18,
+        "materialLayers": 8,
+        "repetitionSystems": 4
+      },
+      "reasoning": [
+        "The identity depends on the relationship between the low monocoque, four crowned fenders, teardrop canopy, side-pod undercuts, dorsal fin, and rear wing.",
+        "Four running-gear corners repeat wheel, brake, hub, upright, and suspension-link systems but must remain independently detachable.",
+        "Reference-grade material readability needs distinct clearcoat, carbon weave, machined metal, brake steel, rubber, glass, and emissive responses.",
+        "Precision exploded manipulation requires stable pivots, sockets, colliders, safety-critical flags, and exact local-transform restoration."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "A complex specification is required because silhouette fidelity, layered aero structure, repeated running gear, premium PBR response, and reversible detachment all contribute directly to the requested result."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "sourceImage": "public/reference/toyota-8-reference.png"
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The reference three-quarter render reads as Toyota number 8 through its long-low silhouette, enclosed fenders, blade headlights, canopy/roof intake, dorsal fin, broad rear wing, and red-white livery.",
+      "The model drives with steering, wheel spin, suspension compression, pitch, and roll while preserving the current race runtime APIs.",
+      "Sculpt Lab can explode, select, detach, manipulate, hide, and magnetically reassemble registered parts without local-transform drift.",
+      "Neutral, grazing, and reference lighting distinguish red clearcoat, white composite, exposed carbon, machined metal, rubber, canopy glass, brake steel, and lights."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 7,
+      "mesoComponents": 18,
+      "microFeatureGroups": 12,
+      "materialLayers": 7,
+      "repetitionSystems": 3,
+      "reviewViewpoints": 8
+    },
+    "featureGroups": [
+      {
+        "id": "overall-silhouette",
+        "name": "Overall silhouette and proportions",
+        "required": true,
+        "qualityCriteria": [
+          "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model reads as a generic placeholder instead of the reference object",
+          "major proportions are guessed without evidence"
+        ]
+      },
+      {
+        "id": "primary-structure",
+        "name": "Primary structure and hierarchy",
+        "required": true,
+        "qualityCriteria": [
+          "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "large visible parts are merged into one mesh",
+          "component hierarchy is too shallow for the observed complexity"
+        ]
+      },
+      {
+        "id": "attachment-joint-correctness",
+        "name": "Attachment and joint correctness",
+        "required": true,
+        "qualityCriteria": [
+          "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "child part root floats away from the parent",
+          "branch/limb/tube is centered in space instead of pivoting from its root",
+          "parent-child transform mixes world and local coordinates"
+        ]
+      },
+      {
+        "id": "surface-material-response",
+        "name": "Surface material response",
+        "required": true,
+        "qualityCriteria": [
+          "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+          "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+          "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "surface looks like flat plastic",
+          "local material variation is missing or not tied to image evidence"
+        ]
+      },
+      {
+        "id": "reference-lookdev",
+        "name": "Reference color, material, and lighting response",
+        "required": true,
+        "qualityCriteria": [
+          "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+          "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+          "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+          "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+        ],
+        "evidenceRefs": [
+          "full-object"
+        ],
+        "failureModes": [
+          "model has acceptable shape but reads as flat shaded or plastic",
+          "colors are a generic average instead of reference-observed local color zones",
+          "lighting is evenly ambient and cannot reproduce the source value range"
+        ]
+      }
+    ],
+    "visualDeltaChecks": [
+      "silhouette and negative-space delta",
+      "component hierarchy depth delta",
+      "repetition density and distribution delta",
+      "material albedo/roughness/normal response delta",
+      "local feature placement and scale delta"
+    ],
+    "antiShallowSpecRules": [
+      "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+      "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+      "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+      "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+      "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+      "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+      "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+      "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+      "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity."
+    ]
+  },
+  "qualityTargets": {
+    "targetFidelity": 0.78,
+    "mustMatch": [
+      "long low endurance-prototype silhouette",
+      "front splitter, nose channels, and blade headlights",
+      "teardrop canopy, roof intake, and dorsal fin",
+      "four enclosed running-gear corners with visible wheels",
+      "rear diffuser, pylons, and broad wing",
+      "red-white Toyota number 8 livery",
+      "reference-derived red body PBR response at or above 0.7 confidence"
+    ],
+    "niceToHave": [
+      "brake heat tint and tire shoulder wear",
+      "inferred hybrid power-unit frame behind transparent shell"
+    ],
+    "fpsTarget": 50,
+    "reviewViewpoints": [
+      "reference-three-quarter",
+      "side",
+      "front",
+      "rear",
+      "top",
+      "neutral-light",
+      "grazing-light",
+      "exploded"
+    ]
+  },
+  "selfCorrectLoop": {
+    "enabled": true,
+    "visualAcceptance": {
+      "reviewer": "ai-vision",
+      "threshold": 0.7,
+      "comparisonArtifactRequired": true,
+      "layerScoresRequired": true,
+      "codePixelDiffIsAcceptanceAuthority": false,
+      "scoringRule": "AI vision must inspect a side-by-side reference/render sheet and score the current pass from 0 to 1. Pixel-diff code may assist diagnostics but cannot approve a pass.",
+      "requiredLayerScores": [
+        "silhouetteProportion",
+        "componentStructure",
+        "formDetail",
+        "materialSurface",
+        "lightingCamera"
+      ],
+      "featureReviewPolicy": {
+        "enabled": true,
+        "reviewUnit": "semantic-subsystem",
+        "maxCriticalFeaturesPerPass": 5,
+        "maxImportantFeaturesPerPass": 3,
+        "criticalDefaultThreshold": 0.8,
+        "importantAverageThreshold": 0.65,
+        "adaptiveEscalation": true,
+        "singleImagePairOnly": true,
+        "selectionRule": "Choose only the most visually salient, identity-defining, user-prioritized, or high-risk semantic systems. Group repeated parts instead of reviewing every mesh. AI vision scores every selected feature from the same full reference/render pair."
+      }
+    },
+    "reviewAfterPasses": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "allowedActions": [
+      "continue",
+      "refine-spec",
+      "refine-code",
+      "request-input",
+      "stop"
+    ],
+    "specRefineTriggers": [
+      "missing component",
+      "wrong primitive family",
+      "wrong proportions",
+      "material layer under-specified",
+      "local feature not traceable to viewEvidence",
+      "reference ambiguity discovered during implementation"
+    ],
+    "codeRefineTriggers": [
+      "spec is adequate but generated geometry/material does not match",
+      "browser render differs from reference",
+      "performance budget exceeded",
+      "lighting hides geometry or material response"
+    ],
+    "stopCriteria": [
+      "target fidelity reached or user accepts current approximation",
+      "remaining gaps require new reference images or manual art"
+    ],
+    "screenshotPolicy": {
+      "requiredForPasses": [
+        "blockout",
+        "structural-pass",
+        "form-refinement",
+        "material-pass",
+        "surface-pass",
+        "lighting-pass",
+        "interaction-pass"
+      ],
+      "preferredCapture": "in-app-browser-screenshot",
+      "fallbackCapture": "user-supplied-screenshot-path",
+      "minimumEvidence": "Each visual pass needs a reference image, rendered screenshot, side-by-side comparison sheet, AI vision score, layer scores, and critique before choosing continue.",
+      "reviewPairRule": "Compare the same camera/viewpoint whenever possible; do not judge a front reference against a random render angle.",
+      "acceptanceAuthority": "AI vision review of the comparison sheet. Code-generated pixel similarity is not sufficient evidence."
+    }
+  },
+  "featureReviewTargets": [
+    {
+      "id": "toyota8-silhouette",
+      "name": "Toyota 8 long-low silhouette and proportion system",
+      "tier": "critical",
+      "passIds": [
+        "blockout"
+      ],
+      "minimumScore": 0.78,
+      "mustPass": true,
+      "componentRefs": [
+        "chassis",
+        "body-shell",
+        "cockpit"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "front-aero-lighting",
+      "name": "Front splitter, nose channels, fender crowns, and blade headlights",
+      "tier": "critical",
+      "passIds": [
+        "structural-pass",
+        "form-refinement"
+      ],
+      "minimumScore": 0.74,
+      "mustPass": true,
+      "componentRefs": [
+        "front-aero",
+        "nose-shell",
+        "front-fenders"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ]
+    },
+    {
+      "id": "cockpit-fin-system",
+      "name": "Teardrop canopy, roof intake, and dorsal fin system",
+      "tier": "critical",
+      "passIds": [
+        "structural-pass",
+        "form-refinement"
+      ],
+      "minimumScore": 0.74,
+      "mustPass": true,
+      "componentRefs": [
+        "cockpit",
+        "canopy",
+        "dorsal-fin"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "running-gear-corners",
+      "name": "Four visible wheel, brake, hub, and suspension corner systems",
+      "tier": "critical",
+      "passIds": [
+        "structural-pass",
+        "interaction-pass"
+      ],
+      "minimumScore": 0.74,
+      "mustPass": true,
+      "componentRefs": [
+        "running-gear",
+        "front-wheel-system",
+        "rear-wheel-system"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ]
+    },
+    {
+      "id": "premium-material-livery",
+      "name": "Red-white livery and premium composite/metal material separation",
+      "tier": "critical",
+      "passIds": [
+        "material-pass",
+        "surface-pass",
+        "lighting-pass"
+      ],
+      "minimumScore": 0.74,
+      "mustPass": true,
+      "componentRefs": [
+        "body-shell",
+        "front-fenders",
+        "sidepods",
+        "rear-aero"
+      ],
+      "evidenceRefs": [
+        "livery-and-material"
+      ]
+    }
+  ],
+  "sculptPipeline": {
+    "passGateMode": "locked-sequential",
+    "passOrder": [
+      "blockout",
+      "structural-pass",
+      "form-refinement",
+      "material-pass",
+      "surface-pass",
+      "lighting-pass",
+      "interaction-pass",
+      "optimization-pass"
+    ],
+    "currentPass": "blockout",
+    "completedPasses": [],
+    "lastCompletedPass": "",
+    "blockedReason": "",
+    "nextRequiredEvidence": [
+      "Silhouette reads correctly without materials.",
+      "Quality contract has named all required macro feature groups before code generation.",
+      "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold.",
+      "browser render screenshot from the Codex in-app Browser",
+      "single side-by-side full reference/render comparison sheet",
+      "all critical semantic feature scores at or above their thresholds",
+      "self-correction review appended with action=continue before the next pass"
+    ]
+  },
+  "lookDevTargets": {
+    "qualityPriority": "reference-fidelity",
+    "materialPass": {
+      "albedoPaletteRequired": true,
+      "roughnessVariationRequired": true,
+      "normalOrBumpRequired": true,
+      "localOverridesRequired": true,
+      "minimumTextureResolution": 1024,
+      "preferredTextureResolution": 2048,
+      "independentMapChannels": [
+        "albedo",
+        "roughness",
+        "height",
+        "normal",
+        "ambient-occlusion"
+      ],
+      "requiredSurfaceFrequencyBands": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "geometryReliefRequiredWhenSilhouetteAffected": true,
+      "referencePbrExtraction": {
+        "requiredWhenSourceImagePresent": false,
+        "targetThreshold": 0.7,
+        "stopOnLowConfidence": true,
+        "script": "../../scripts/extract_reference_pbr.py",
+        "acceptedLimitation": "Red body extraction passed at 0.86. Other material families are inferred because the single uncropped image does not isolate physically reliable white, carbon, metal, rubber, glass, and brake samples."
+      },
+      "mustAvoid": [
+        "single flat albedo per material",
+        "uniform roughness",
+        "albedo texture reused as roughness/height/normal/AO",
+        "single-frequency random noise",
+        "plastic-looking smooth bark, stone, cloth, foliage, or aged material",
+        "local color/detail described only in prose without material masks",
+        "claiming exact PBR recovery when confidence is below the target threshold"
+      ]
+    },
+    "lightingPass": {
+      "requiredTerms": [
+        "key light",
+        "fill light",
+        "rim or environment light",
+        "exposure",
+        "tone mapping",
+        "background",
+        "contact shadow"
+      ],
+      "mustAvoid": [
+        "ambient-only lighting",
+        "flat value range",
+        "missing contact shadow",
+        "reference lighting copied without separating material readability"
+      ]
+    },
+    "screenshotReview": [
+      "Compare albedo palette and local color zones.",
+      "Compare roughness/normal/bump response under light.",
+      "Compare cavity dirt, edge wear, stains, moss, scratches, or other local masks.",
+      "Compare key/fill/rim structure, exposure, tone mapping, background, and contact shadows.",
+      "Capture a neutral-light render to verify material readability without reference lighting.",
+      "Capture a grazing-light close-up to expose flat normals, uniform roughness, tiling, and plastic highlights.",
+      "Capture a reference-matched render from the same camera framing as the source."
+    ]
+  },
+  "actionReadiness": {
+    "contract": "Every macro/meso component should be generated as a stable named Object3D pivot node with a mesh child, action metadata, optional sockets, collider proxy, and destruction metadata.",
+    "defaultRigType": "action-ready-static-rig",
+    "rootMotionNode": "root",
+    "requiredComponentFields": [
+      "id",
+      "parent",
+      "transform",
+      "attachment for child appendages, connectors, limbs, tubes, handles, legs, horns, wings, branches, or cables",
+      "actionProfile.animationRole",
+      "actionProfile.pivot",
+      "actionProfile.collider",
+      "actionProfile.destruction"
+    ],
+    "transformChannels": [
+      "translate",
+      "rotate",
+      "scale",
+      "bend",
+      "twist",
+      "detach",
+      "visibility",
+      "material-state"
+    ],
+    "authoringRules": [
+      "Do not collapse independently movable parts into one mesh.",
+      "Put transforms on component pivot groups, not only on raw meshes.",
+      "For attached child parts, put the pivot at the semantic root/socket and build visible geometry from localStart to localEnd.",
+      "Represent hinge, socket, detachable, and breakable intent even when no animation is implemented yet.",
+      "Use simplified collider proxies for runtime physics instead of visual mesh colliders by default."
+    ],
+    "destructionPolicy": {
+      "defaultBreakable": false,
+      "fractureGroupNaming": "Use stable semantic names such as body-shell, left-hinge, glass-panel, branch-segment.",
+      "debrisStrategy": "Prefer detachable component groups and a small number of procedural fragments over random mesh explosion."
+    }
+  },
+  "assumptions": [],
+  "coordinateFrame": {
+    "front": "negative Z is vehicle forward toward the nose",
+    "up": "positive Y is vehicle up",
+    "scaleReference": "procedural length 8.55, width 4.08, height 1.82 in scene units"
+  },
+  "silhouette": {
+    "boundingShape": "long low rounded wedge with four crowned fender islands, teardrop cockpit, vertical dorsal fin, and wide horizontal rear wing",
+    "aspectRatios": [
+      "length:width approximately 2.1:1",
+      "length:height approximately 4.7:1",
+      "track:cockpit-width approximately 2.4:1"
+    ],
+    "symmetry": "bilateral mechanical symmetry with asymmetric driver-side livery details",
+    "dominantCurves": [
+      "nose descends into a thin carbon splitter",
+      "front fender crowns rise above blade headlights",
+      "canopy arcs rearward into engine cover and dorsal fin",
+      "sidepod upper line pinches inward before rear fender volume"
+    ],
+    "negativeSpaces": [
+      "front nose channels between center tub and fenders",
+      "sidepod undercuts ahead of rear wheels",
+      "open space below rear wing",
+      "diffuser tunnel exits"
+    ],
+    "landmarks": [
+      "Toyota nose badge",
+      "white blade headlights",
+      "number 8 side panel",
+      "Denso rear fender",
+      "Toyota dorsal fin"
+    ]
+  },
+  "viewEvidence": [
+    {
+      "id": "full-object",
+      "view": "primary",
+      "imageRegion": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1.0,
+        "height": 1.0,
+        "units": "normalized"
+      },
+      "observations": [
+        "clean front-left three-quarter studio view",
+        "long-low endurance prototype stance",
+        "red-white livery and dark carbon lower aero"
+      ],
+      "confidence": 0.9
+    },
+    {
+      "id": "front-left-quarter",
+      "view": "front-left-three-quarter",
+      "imageRegion": {
+        "x": 0.03,
+        "y": 0.16,
+        "width": 0.9,
+        "height": 0.76,
+        "units": "normalized"
+      },
+      "observations": [
+        "blade headlights, nose channel, splitter, front wheel, sidepod, canopy, rear fender, and wing overlap are readable",
+        "right-side and underside structure remain inferred"
+      ],
+      "confidence": 0.86
+    },
+    {
+      "id": "livery-and-material",
+      "view": "reference-material",
+      "imageRegion": {
+        "x": 0.07,
+        "y": 0.13,
+        "width": 0.87,
+        "height": 0.71,
+        "units": "normalized"
+      },
+      "observations": [
+        "deep metallic crimson clearcoat with broad studio highlights",
+        "white composite graphics, black carbon lower aero, machined wheels, rubber tires, smoke canopy, and bright lens strips"
+      ],
+      "confidence": 0.78
+    }
+  ],
+  "componentTree": [
+    {
+      "id": "root",
+      "name": "Toyota 8 Endurance Prototype",
+      "level": "macro",
+      "role": "body",
+      "importance": 1.0,
+      "confidence": 0.5,
+      "primitive": "box",
+      "geometryDescriptor": {
+        "topologyIntent": "low-poly blockout with bevel-ready edges",
+        "edgeTreatment": {
+          "type": "none",
+          "bevelRadius": 0.0,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "generated procedural coordinates",
+        "normalStrategy": "vertex normals from generated geometry"
+      },
+      "parent": null,
+      "attachment": null,
+      "dimensions": {
+        "width": 1.0,
+        "height": 1.0,
+        "depth": 1.0,
+        "units": "relative",
+        "confidence": 0.5
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "root",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.5
+        },
+        "transformChannels": {
+          "translate": true,
+          "rotate": true,
+          "scale": true,
+          "bend": false,
+          "twist": false,
+          "detach": false,
+          "visibility": true,
+          "materialState": true
+        },
+        "sockets": [],
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "isTrigger": false,
+          "notes": "Replace with sphere/capsule/compound proxy when the object shape demands it."
+        },
+        "constraints": [],
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "root",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0.0,
+          "debrisMaterial": "base"
+        }
+      },
+      "material": "carbon",
+      "materialLayers": [
+        "carbon"
+      ],
+      "deformations": [],
+      "joints": [],
+      "seams": [],
+      "localFeatures": [],
+      "surfaceDetail": {
+        "macroRoughness": 0.0,
+        "microRoughness": 0.0,
+        "bumpAmplitude": 0.0,
+        "normalPattern": "",
+        "displacementPattern": "",
+        "occlusionPattern": "",
+        "edgeWearPattern": "",
+        "notes": ""
+      },
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "details": [],
+      "fidelityTier": "blockout"
+    },
+    {
+      "id": "chassis",
+      "name": "Carbon safety chassis",
+      "level": "macro",
+      "role": "body",
+      "importance": 1.0,
+      "confidence": 0.72,
+      "primitive": "box",
+      "parent": "root",
+      "material": "carbon",
+      "dimensions": {
+        "width": 1.75,
+        "height": 0.7,
+        "depth": 5.7,
+        "confidence": 0.72
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "bevel-ready central monocoque and floor structure",
+        "edgeTreatment": {
+          "type": "bevel",
+          "bevelRadius": 0.08,
+          "segments": 3
+        },
+        "deformationStack": [
+          "longitudinal taper"
+        ],
+        "uvStrategy": "object-space woven projection",
+        "normalStrategy": "weighted vertex normals plus procedural weave normal"
+      },
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center-of-mass",
+          "localPosition": [
+            0,
+            0.48,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.8
+        },
+        "collider": {
+          "type": "compound",
+          "offset": [
+            0,
+            0.5,
+            0
+          ],
+          "scale": [
+            1.75,
+            0.8,
+            5.7
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "safety-cell",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "raised cockpit sill",
+        "recessed floor channels"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "front-aero",
+      "name": "Front aero assembly",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.98,
+      "confidence": 0.9,
+      "primitive": "extrude",
+      "parent": "root",
+      "material": "red-clearcoat",
+      "dimensions": {
+        "width": 4.08,
+        "height": 0.72,
+        "depth": 2.55,
+        "confidence": 0.88
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "layered nose, fenders, splitter, and lamp recesses",
+        "edgeTreatment": {
+          "type": "bevel",
+          "bevelRadius": 0.035,
+          "segments": 3
+        },
+        "deformationStack": [
+          "nose taper",
+          "fender crown"
+        ],
+        "uvStrategy": "panel-local planar projection",
+        "normalStrategy": "weighted normals"
+      },
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "front-bulkhead",
+          "localPosition": [
+            0,
+            0.42,
+            -2.2
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.85
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.45,
+            -3.0
+          ],
+          "scale": [
+            4.08,
+            0.8,
+            2.55
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "front-aero",
+          "seamRefs": [
+            "front-bulkhead-seam"
+          ],
+          "detachableFragments": [
+            "nose-shell",
+            "splitter",
+            "front-fenders"
+          ],
+          "breakImpulse": 1.8,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "deep twin nose channels",
+        "blade light recesses"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "cockpit",
+      "name": "Cockpit and canopy assembly",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.95,
+      "confidence": 0.88,
+      "primitive": "ellipsoid",
+      "parent": "root",
+      "material": "canopy-glass",
+      "dimensions": {
+        "width": 1.5,
+        "height": 1.12,
+        "depth": 2.85,
+        "confidence": 0.82
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "teardrop canopy over structural cockpit tub",
+        "edgeTreatment": {
+          "type": "bevel",
+          "bevelRadius": 0.025,
+          "segments": 3
+        },
+        "deformationStack": [
+          "rearward taper",
+          "roof crown"
+        ],
+        "uvStrategy": "cylindrical canopy projection",
+        "normalStrategy": "smooth vertex normals"
+      },
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "canopy-hinge",
+          "localPosition": [
+            0,
+            0.86,
+            -0.4
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "confidence": 0.72
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.95,
+            -0.35
+          ],
+          "scale": [
+            1.5,
+            1.1,
+            2.85
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "cockpit-shell",
+          "seamRefs": [
+            "canopy-seam"
+          ],
+          "detachableFragments": [
+            "canopy",
+            "roof-intake"
+          ],
+          "breakImpulse": 2.2,
+          "debrisMaterial": "canopy-glass"
+        }
+      },
+      "localFeatures": [
+        "smoke glass boundary",
+        "white mirror pods"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "body-shell",
+      "name": "Sidepod and engine-cover shell",
+      "level": "macro",
+      "role": "body",
+      "importance": 1.0,
+      "confidence": 0.85,
+      "primitive": "extrude",
+      "parent": "root",
+      "material": "red-clearcoat",
+      "dimensions": {
+        "width": 3.95,
+        "height": 1.25,
+        "depth": 4.65,
+        "confidence": 0.8
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "separate doors, sidepods, engine cover, and dorsal fin",
+        "edgeTreatment": {
+          "type": "bevel",
+          "bevelRadius": 0.045,
+          "segments": 3
+        },
+        "deformationStack": [
+          "waist pinch",
+          "rear fender swell"
+        ],
+        "uvStrategy": "panel-local planar projection",
+        "normalStrategy": "weighted normals"
+      },
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0.66,
+            1.1
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.78
+        },
+        "collider": {
+          "type": "compound",
+          "offset": [
+            0,
+            0.65,
+            1.15
+          ],
+          "scale": [
+            3.95,
+            1.3,
+            4.65
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "body-shell",
+          "seamRefs": [
+            "door-seams",
+            "engine-cover-seam"
+          ],
+          "detachableFragments": [
+            "doors",
+            "sidepods",
+            "engine-cover",
+            "dorsal-fin"
+          ],
+          "breakImpulse": 2.0,
+          "debrisMaterial": "red-clearcoat"
+        }
+      },
+      "localFeatures": [
+        "sidepod undercut",
+        "rear fender Denso panel"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "running-gear",
+      "name": "Four running-gear corners",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.92,
+      "confidence": 0.7,
+      "primitive": "instanced-cluster",
+      "parent": "root",
+      "material": "machined-metal",
+      "dimensions": {
+        "width": 3.86,
+        "height": 1.16,
+        "depth": 5.15,
+        "confidence": 0.75
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "four independent wheel, brake, hub, upright, and link modules",
+        "edgeTreatment": {
+          "type": "chamfer",
+          "bevelRadius": 0.01,
+          "segments": 1
+        },
+        "deformationStack": [],
+        "uvStrategy": "radial and cylindrical projection",
+        "normalStrategy": "smooth wheels and weighted mechanical normals"
+      },
+      "actionProfile": {
+        "animationRole": "articulated",
+        "pivot": {
+          "mode": "axle-centers",
+          "localPosition": [
+            0,
+            0.56,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "confidence": 0.82
+        },
+        "collider": {
+          "type": "compound",
+          "offset": [
+            0,
+            0.56,
+            0
+          ],
+          "scale": [
+            4.0,
+            1.2,
+            5.2
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "running-gear",
+          "seamRefs": [
+            "wheel-hubs"
+          ],
+          "detachableFragments": [
+            "front-wheel-system",
+            "rear-wheel-system",
+            "suspension-modules"
+          ],
+          "breakImpulse": 2.8,
+          "debrisMaterial": "machined-metal"
+        }
+      },
+      "localFeatures": [
+        "four wheel corner symmetry",
+        "visible brake discs"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "rear-aero",
+      "name": "Rear aero assembly",
+      "level": "macro",
+      "role": "body",
+      "importance": 0.95,
+      "confidence": 0.72,
+      "primitive": "extrude",
+      "parent": "root",
+      "material": "carbon",
+      "dimensions": {
+        "width": 3.92,
+        "height": 1.55,
+        "depth": 1.75,
+        "confidence": 0.72
+      },
+      "geometryDescriptor": {
+        "topologyIntent": "diffuser tunnels, twin pylons, and broad wing",
+        "edgeTreatment": {
+          "type": "bevel",
+          "bevelRadius": 0.025,
+          "segments": 2
+        },
+        "deformationStack": [
+          "wing camber",
+          "diffuser upsweep"
+        ],
+        "uvStrategy": "object-space carbon projection",
+        "normalStrategy": "weighted normals"
+      },
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "rear-bulkhead",
+          "localPosition": [
+            0,
+            0.38,
+            3.25
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.72
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.72,
+            3.45
+          ],
+          "scale": [
+            3.92,
+            1.55,
+            1.75
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "rear-aero",
+          "seamRefs": [
+            "rear-bulkhead-seam"
+          ],
+          "detachableFragments": [
+            "diffuser",
+            "rear-wing"
+          ],
+          "breakImpulse": 1.9,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "open wing negative space",
+        "four diffuser exits"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "monocoque",
+      "name": "Central carbon monocoque",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.9,
+      "confidence": 0.62,
+      "primitive": "box",
+      "parent": "chassis",
+      "material": "carbon",
+      "actionProfile": {
+        "animationRole": "static",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0.52,
+            0
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.7
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.52,
+            0
+          ],
+          "scale": [
+            1.62,
+            0.72,
+            4.7
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "safety-cell",
+          "seamRefs": [],
+          "detachableFragments": [],
+          "breakImpulse": 0,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "cockpit sill",
+        "front bulkhead"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "floor-plank",
+      "name": "Carbon floor and plank",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.78,
+      "confidence": 0.55,
+      "primitive": "extrude",
+      "parent": "chassis",
+      "material": "carbon",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "center",
+          "localPosition": [
+            0,
+            0.12,
+            0.35
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.62
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.12,
+            0.35
+          ],
+          "scale": [
+            2.4,
+            0.12,
+            7.4
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "floor",
+          "seamRefs": [
+            "floor-edge"
+          ],
+          "detachableFragments": [
+            "floor-plank"
+          ],
+          "breakImpulse": 2.6,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "plank wear strip"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "front-crash-structure",
+      "name": "Front crash structure",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.72,
+      "confidence": 0.5,
+      "primitive": "box",
+      "parent": "chassis",
+      "material": "carbon",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "front-bulkhead",
+          "localPosition": [
+            0,
+            0.33,
+            -2.55
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.55
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.33,
+            -3.0
+          ],
+          "scale": [
+            1.05,
+            0.45,
+            1.3
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "front-crash",
+          "seamRefs": [
+            "front-bulkhead-seam"
+          ],
+          "detachableFragments": [
+            "front-crash-structure"
+          ],
+          "breakImpulse": 1.4,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "tapered crash cone"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "nose-shell",
+      "name": "Sculpted red nose shell",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.98,
+      "confidence": 0.9,
+      "primitive": "extrude",
+      "parent": "front-aero",
+      "material": "red-clearcoat",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "front-bulkhead",
+          "localPosition": [
+            0,
+            0.46,
+            -2.25
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.86
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.48,
+            -3.25
+          ],
+          "scale": [
+            1.85,
+            0.68,
+            2.0
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "front-aero",
+          "seamRefs": [
+            "nose-seam"
+          ],
+          "detachableFragments": [
+            "nose-shell"
+          ],
+          "breakImpulse": 1.2,
+          "debrisMaterial": "red-clearcoat"
+        }
+      },
+      "localFeatures": [
+        "Toyota badge recess",
+        "twin nose channels",
+        "white center stripe"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "splitter",
+      "name": "Front carbon splitter",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.88,
+      "confidence": 0.93,
+      "primitive": "extrude",
+      "parent": "front-aero",
+      "material": "carbon",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "front-edge",
+          "localPosition": [
+            0,
+            0.16,
+            -4.05
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.16,
+            -3.82
+          ],
+          "scale": [
+            4.1,
+            0.1,
+            0.75
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "front-aero",
+          "seamRefs": [
+            "splitter-mounts"
+          ],
+          "detachableFragments": [
+            "splitter"
+          ],
+          "breakImpulse": 0.8,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "thin leading blade",
+        "outer dive planes"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "front-fenders",
+      "name": "Left and right front fenders",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.96,
+      "confidence": 0.92,
+      "primitive": "ellipsoid",
+      "parent": "front-aero",
+      "material": "red-clearcoat",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "wheel-arch-roots",
+          "localPosition": [
+            0,
+            0.65,
+            -2.6
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.86
+        },
+        "collider": {
+          "type": "compound",
+          "offset": [
+            0,
+            0.64,
+            -2.6
+          ],
+          "scale": [
+            4.0,
+            1.15,
+            1.8
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "front-fenders",
+          "seamRefs": [
+            "front-fender-seams"
+          ],
+          "detachableFragments": [
+            "front-left-fender",
+            "front-right-fender"
+          ],
+          "breakImpulse": 1.35,
+          "debrisMaterial": "red-clearcoat"
+        }
+      },
+      "localFeatures": [
+        "high wheel crowns",
+        "Denso forward marks",
+        "blade headlight recesses"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "canopy",
+      "name": "Smoke teardrop canopy",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.94,
+      "confidence": 0.9,
+      "primitive": "ellipsoid",
+      "parent": "cockpit",
+      "material": "canopy-glass",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "rear-hinge",
+          "localPosition": [
+            0,
+            1.16,
+            0.38
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "confidence": 0.7
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            1.02,
+            -0.42
+          ],
+          "scale": [
+            1.42,
+            0.82,
+            2.55
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "canopy",
+          "seamRefs": [
+            "canopy-seam"
+          ],
+          "detachableFragments": [
+            "canopy"
+          ],
+          "breakImpulse": 1.7,
+          "debrisMaterial": "canopy-glass"
+        }
+      },
+      "localFeatures": [
+        "black ceramic border",
+        "driver-side opening seam"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "roof-intake",
+      "name": "Roof intake and mirror bridge",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.76,
+      "confidence": 0.8,
+      "primitive": "extrude",
+      "parent": "cockpit",
+      "material": "white-composite",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "roof-socket",
+          "localPosition": [
+            0,
+            1.4,
+            0.1
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.78
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            1.4,
+            0.12
+          ],
+          "scale": [
+            0.72,
+            0.28,
+            0.95
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "cockpit-shell",
+          "seamRefs": [
+            "roof-intake-seam"
+          ],
+          "detachableFragments": [
+            "roof-intake"
+          ],
+          "breakImpulse": 1.0,
+          "debrisMaterial": "white-composite"
+        }
+      },
+      "localFeatures": [
+        "intake mouth",
+        "white mirror pods"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "cockpit-controls",
+      "name": "Seat and steering controls",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.62,
+      "confidence": 0.45,
+      "primitive": "box",
+      "parent": "cockpit",
+      "material": "carbon",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "seat-rail",
+          "localPosition": [
+            0,
+            0.62,
+            -0.25
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.5
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.62,
+            -0.25
+          ],
+          "scale": [
+            0.62,
+            0.82,
+            1.1
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": false,
+          "fractureGroup": "cockpit-controls",
+          "seamRefs": [],
+          "detachableFragments": [
+            "driver-seat",
+            "steering-wheel"
+          ],
+          "breakImpulse": 0,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "bucket seat",
+        "rectangular steering wheel"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "doors",
+      "name": "Left and right cockpit doors",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.84,
+      "confidence": 0.72,
+      "primitive": "extrude",
+      "parent": "body-shell",
+      "material": "red-clearcoat",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "upper-hinge",
+          "localPosition": [
+            0,
+            0.94,
+            -0.15
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "confidence": 0.62
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.7,
+            -0.1
+          ],
+          "scale": [
+            2.75,
+            0.8,
+            1.7
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "doors",
+          "seamRefs": [
+            "door-seams"
+          ],
+          "detachableFragments": [
+            "left-door",
+            "right-door"
+          ],
+          "breakImpulse": 1.3,
+          "debrisMaterial": "red-clearcoat"
+        }
+      },
+      "localFeatures": [
+        "door cutline",
+        "number 8 panel transition"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "sidepods",
+      "name": "Left and right cooling sidepods",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.95,
+      "confidence": 0.86,
+      "primitive": "extrude",
+      "parent": "body-shell",
+      "material": "red-clearcoat",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "monocoque-side-sockets",
+          "localPosition": [
+            0,
+            0.54,
+            1.05
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.78
+        },
+        "collider": {
+          "type": "compound",
+          "offset": [
+            0,
+            0.52,
+            1.05
+          ],
+          "scale": [
+            3.72,
+            0.95,
+            2.55
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "sidepods",
+          "seamRefs": [
+            "sidepod-seams"
+          ],
+          "detachableFragments": [
+            "left-sidepod",
+            "right-sidepod"
+          ],
+          "breakImpulse": 1.5,
+          "debrisMaterial": "red-clearcoat"
+        }
+      },
+      "localFeatures": [
+        "deep inlet mouth",
+        "lower undercut",
+        "Fujitsu and WEC decal zones"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "engine-cover",
+      "name": "Rear engine cover",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.86,
+      "confidence": 0.7,
+      "primitive": "extrude",
+      "parent": "body-shell",
+      "material": "red-clearcoat",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "rear-deck-socket",
+          "localPosition": [
+            0,
+            0.82,
+            1.62
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.65
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.72,
+            2.0
+          ],
+          "scale": [
+            2.15,
+            0.86,
+            2.35
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "engine-cover",
+          "seamRefs": [
+            "engine-cover-seam"
+          ],
+          "detachableFragments": [
+            "engine-cover"
+          ],
+          "breakImpulse": 1.6,
+          "debrisMaterial": "red-clearcoat"
+        }
+      },
+      "localFeatures": [
+        "rear deck taper",
+        "cooling exit slots"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "dorsal-fin",
+      "name": "Toyota dorsal fin",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.9,
+      "confidence": 0.9,
+      "primitive": "extrude",
+      "parent": "body-shell",
+      "material": "red-clearcoat",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "engine-cover-root",
+          "localPosition": [
+            0,
+            0.86,
+            1.3
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.84
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            1.15,
+            2.0
+          ],
+          "scale": [
+            0.12,
+            1.25,
+            2.75
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "engine-cover",
+          "seamRefs": [
+            "fin-root-seam"
+          ],
+          "detachableFragments": [
+            "dorsal-fin"
+          ],
+          "breakImpulse": 0.9,
+          "debrisMaterial": "red-clearcoat"
+        }
+      },
+      "localFeatures": [
+        "Toyota white graphic",
+        "sharp trailing edge"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "front-wheel-system",
+      "name": "Front wheel and brake pair",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.9,
+      "confidence": 0.92,
+      "primitive": "torus",
+      "parent": "running-gear",
+      "material": "rubber",
+      "actionProfile": {
+        "animationRole": "articulated",
+        "pivot": {
+          "mode": "kingpin-axles",
+          "localPosition": [
+            0,
+            0.57,
+            -2.55
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "confidence": 0.9
+        },
+        "collider": {
+          "type": "compound",
+          "offset": [
+            0,
+            0.57,
+            -2.55
+          ],
+          "scale": [
+            4.0,
+            1.16,
+            0.62
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "front-running-gear",
+          "seamRefs": [
+            "front-hubs"
+          ],
+          "detachableFragments": [
+            "front-left-wheel",
+            "front-right-wheel"
+          ],
+          "breakImpulse": 1.4,
+          "debrisMaterial": "machined-metal"
+        }
+      },
+      "localFeatures": [
+        "Michelin-like sidewall ring",
+        "multi-spoke rims",
+        "drilled brake rotors"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "rear-wheel-system",
+      "name": "Rear wheel and brake pair",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.88,
+      "confidence": 0.84,
+      "primitive": "torus",
+      "parent": "running-gear",
+      "material": "rubber",
+      "actionProfile": {
+        "animationRole": "articulated",
+        "pivot": {
+          "mode": "rear-axles",
+          "localPosition": [
+            0,
+            0.58,
+            2.58
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "confidence": 0.86
+        },
+        "collider": {
+          "type": "compound",
+          "offset": [
+            0,
+            0.58,
+            2.58
+          ],
+          "scale": [
+            4.0,
+            1.18,
+            0.66
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "rear-running-gear",
+          "seamRefs": [
+            "rear-hubs"
+          ],
+          "detachableFragments": [
+            "rear-left-wheel",
+            "rear-right-wheel"
+          ],
+          "breakImpulse": 1.5,
+          "debrisMaterial": "machined-metal"
+        }
+      },
+      "localFeatures": [
+        "deep rear rims",
+        "brake heat tint",
+        "tire shoulder wear"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "suspension-modules",
+      "name": "Four inferred suspension modules",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.72,
+      "confidence": 0.42,
+      "primitive": "instanced-cluster",
+      "parent": "running-gear",
+      "material": "machined-metal",
+      "actionProfile": {
+        "animationRole": "articulated",
+        "pivot": {
+          "mode": "upright-sockets",
+          "localPosition": [
+            0,
+            0.62,
+            0
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "confidence": 0.45
+        },
+        "collider": {
+          "type": "compound",
+          "offset": [
+            0,
+            0.6,
+            0
+          ],
+          "scale": [
+            3.6,
+            0.5,
+            5.2
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "suspension",
+          "seamRefs": [
+            "wishbone-pickups"
+          ],
+          "detachableFragments": [
+            "four-uprights",
+            "wishbone-links"
+          ],
+          "breakImpulse": 1.9,
+          "debrisMaterial": "machined-metal"
+        }
+      },
+      "localFeatures": [
+        "upper wishbones",
+        "lower wishbones",
+        "pushrod hints"
+      ],
+      "evidenceRefs": [
+        "front-left-quarter"
+      ],
+      "fidelityTier": "mid detail"
+    },
+    {
+      "id": "diffuser",
+      "name": "Four-channel rear diffuser",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.85,
+      "confidence": 0.58,
+      "primitive": "extrude",
+      "parent": "rear-aero",
+      "material": "carbon",
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "rear-floor-seam",
+          "localPosition": [
+            0,
+            0.14,
+            3.15
+          ],
+          "axis": [
+            0,
+            1,
+            0
+          ],
+          "confidence": 0.58
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            0.2,
+            3.45
+          ],
+          "scale": [
+            3.55,
+            0.42,
+            1.75
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "rear-aero",
+          "seamRefs": [
+            "diffuser-seam"
+          ],
+          "detachableFragments": [
+            "diffuser"
+          ],
+          "breakImpulse": 1.2,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "four expanding tunnels",
+        "vertical strakes",
+        "upswept exit",
+        "ground-edge wear"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "fidelityTier": "close-up detail"
+    },
+    {
+      "id": "rear-wing",
+      "name": "Broad rear wing and pylons",
+      "level": "meso",
+      "role": "body",
+      "importance": 0.96,
+      "confidence": 0.9,
+      "primitive": "extrude",
+      "parent": "rear-aero",
+      "material": "carbon",
+      "attachment": {
+        "parentId": "rear-aero",
+        "parentSocket": "rear-wing-pylon-sockets",
+        "localStart": [
+          0,
+          1.05,
+          3.45
+        ],
+        "localEnd": [
+          0,
+          1.32,
+          3.62
+        ],
+        "contactType": "socket",
+        "overlap": 0.08,
+        "gapTolerance": 0.006,
+        "evidenceRefs": [
+          "full-object"
+        ]
+      },
+      "actionProfile": {
+        "animationRole": "detachable",
+        "pivot": {
+          "mode": "pylon-sockets",
+          "localPosition": [
+            0,
+            1.05,
+            3.45
+          ],
+          "axis": [
+            1,
+            0,
+            0
+          ],
+          "confidence": 0.84
+        },
+        "collider": {
+          "type": "box",
+          "offset": [
+            0,
+            1.25,
+            3.6
+          ],
+          "scale": [
+            3.95,
+            0.32,
+            0.82
+          ],
+          "isTrigger": false
+        },
+        "destruction": {
+          "breakable": true,
+          "fractureGroup": "rear-wing",
+          "seamRefs": [
+            "pylon-mounts"
+          ],
+          "detachableFragments": [
+            "rear-wing",
+            "left-pylon",
+            "right-pylon"
+          ],
+          "breakImpulse": 1.0,
+          "debrisMaterial": "carbon"
+        }
+      },
+      "localFeatures": [
+        "cambered main plane",
+        "red endplates",
+        "open pylon negative space"
+      ],
+      "evidenceRefs": [
+        "full-object"
+      ],
+      "fidelityTier": "close-up detail"
+    }
+  ],
+  "materials": [
+    {
+      "id": "base",
+      "name": "Base material",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial / PBR approximation",
+      "baseColor": "#8A7A5F",
+      "color": "#8A7A5F",
+      "albedo": {
+        "dominant": "#8A7A5F",
+        "secondary": [
+          "#6E614B",
+          "#A08F70"
+        ],
+        "samplingNotes": "Use image-observed local color zones, not a single averaged color."
+      },
+      "colorVariation": {
+        "palette": [
+          "#8A7A5F",
+          "#6E614B",
+          "#A08F70"
+        ],
+        "pattern": "mottled",
+        "amplitude": 0.15,
+        "heightCorrelation": 0.3
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "uv",
+        "repeat": [
+          2.0,
+          2.0
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "Preserve stable world/object-scale detail; do not stretch micro detail with component scale."
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 2.0,
+          "amplitude": 0.42,
+          "role": "broad color and height breakup"
+        },
+        {
+          "id": "meso",
+          "frequency": 12.0,
+          "amplitude": 0.22,
+          "role": "ridges, pores, grain, dents, or equivalent visible relief"
+        },
+        {
+          "id": "micro",
+          "frequency": 56.0,
+          "amplitude": 0.08,
+          "role": "highlight breakup visible under grazing light"
+        }
+      ],
+      "roughness": {
+        "base": 0.75,
+        "variation": 0.15,
+        "map": "independent-procedural-field",
+        "localResponse": "higher roughness in cavities, lower roughness on worn edges"
+      },
+      "metalness": {
+        "base": 0.0,
+        "variation": 0.0
+      },
+      "normal": {
+        "pattern": "derived-from-independent-height-field",
+        "strength": 0.35,
+        "scale": 24.0,
+        "space": "tangent"
+      },
+      "bump": {
+        "pattern": "none",
+        "amplitude": 0.0,
+        "scale": 1.0
+      },
+      "displacement": {
+        "pattern": "none",
+        "amplitude": 0.0,
+        "scale": 1.0,
+        "silhouetteAffects": false
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.25,
+        "contactShadowBias": 0.35,
+        "notes": "Darken creases, seams, intersections, and recessed local features."
+      },
+      "wear": {
+        "edgeWear": 0.0,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.0,
+        "cavityBias": 0.0,
+        "color": "#2F2A22"
+      },
+      "localOverrides": [],
+      "shaderNotes": [
+        "Prefer MeshPhysicalMaterial when clearcoat, sheen, transmission, or thin-surface response is observed; otherwise use MeshStandardMaterial-compatible PBR channels.",
+        "Generate albedo, roughness, height/normal, and AO independently; never alias albedo into roughness.",
+        "Use normal/bump/displacement only when they map to observed surface relief.",
+        "Use displacement geometry when the observed relief changes the close-up silhouette; texture-only relief is insufficient there."
+      ],
+      "notes": "Utility fallback used only when a specific material is not assigned."
+    },
+    {
+      "id": "red-clearcoat",
+      "name": "Toyota crimson metallic clearcoat",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "baseColor": "#A90812",
+      "albedo": {
+        "dominant": "#A90812",
+        "secondary": [
+          "#6E0710",
+          "#D0272F",
+          "#932F2F"
+        ],
+        "samplingNotes": "Reference body zones; preserve white graphics as separate composite material."
+      },
+      "colorVariation": {
+        "palette": [
+          "#6E0710",
+          "#A90812",
+          "#D0272F"
+        ],
+        "pattern": "low-frequency pearl mottling",
+        "amplitude": 0.08,
+        "heightCorrelation": 0.1
+      },
+      "textureResolution": 2048,
+      "textureProjection": {
+        "mode": "panel-local-uv",
+        "repeat": [
+          1,
+          1
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "stable fine orange-peel scale across all red panels"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 1.5,
+          "amplitude": 0.05,
+          "role": "broad pearl value drift"
+        },
+        {
+          "id": "meso",
+          "frequency": 14,
+          "amplitude": 0.025,
+          "role": "clearcoat orange peel"
+        },
+        {
+          "id": "micro",
+          "frequency": 72,
+          "amplitude": 0.008,
+          "role": "fine highlight breakup"
+        }
+      ],
+      "roughness": {
+        "base": 0.27,
+        "variation": 0.09,
+        "map": "red-clearcoat-independent-roughness"
+      },
+      "metalness": {
+        "base": 0.34,
+        "variation": 0.06
+      },
+      "normal": {
+        "pattern": "independent-orange-peel",
+        "strength": 0.12,
+        "scale": 72
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.22,
+        "contactShadowBias": 0.28,
+        "map": "red-clearcoat-independent-ao"
+      },
+      "wear": {
+        "edgeWear": 0.035,
+        "scratches": [
+          "sparse directional clearcoat swirls"
+        ],
+        "chips": [
+          "rare splitter-adjacent chips"
+        ]
+      },
+      "dirt": {
+        "amount": 0.025,
+        "cavityBias": 0.18,
+        "color": "#351216"
+      },
+      "localOverrides": [
+        {
+          "region": "lower-sidepods",
+          "roughness": 0.36,
+          "evidenceRefs": [
+            "livery-and-material"
+          ]
+        },
+        {
+          "region": "fender-highlight-crests",
+          "roughness": 0.2,
+          "evidenceRefs": [
+            "front-left-quarter"
+          ]
+        }
+      ],
+      "referencePbr": {
+        "version": "1",
+        "sourceImage": "public/reference/toyota-8-reference.png",
+        "extractor": "extract_reference_pbr.py",
+        "method": "reference-pixel-extraction",
+        "verdict": "pass",
+        "hardLimit": "single-image inverse rendering remains approximate",
+        "usable": true,
+        "confidence": 0.86,
+        "estimatedFidelity": 0.86,
+        "targetThreshold": 0.7,
+        "maps": {
+          "albedo": {
+            "path": "sculpt/toyota-8/generated/pbr/red-body/red-clearcoat_albedo.png",
+            "channel": "albedo"
+          },
+          "roughness": {
+            "path": "sculpt/toyota-8/generated/pbr/red-body/red-clearcoat_roughness.png",
+            "channel": "roughness"
+          },
+          "height": {
+            "path": "sculpt/toyota-8/generated/pbr/red-body/red-clearcoat_height.png",
+            "channel": "height"
+          },
+          "normal": {
+            "path": "sculpt/toyota-8/generated/pbr/red-body/red-clearcoat_normal.png",
+            "channel": "normal"
+          },
+          "ao": {
+            "path": "sculpt/toyota-8/generated/pbr/red-body/red-clearcoat_ao.png",
+            "channel": "ao"
+          }
+        }
+      }
+    },
+    {
+      "id": "white-composite",
+      "name": "Warm white painted composite",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "baseColor": "#F2F0EA",
+      "albedo": {
+        "dominant": "#F2F0EA",
+        "secondary": [
+          "#D7D8D5",
+          "#FFFFFF"
+        ]
+      },
+      "colorVariation": {
+        "palette": [
+          "#D7D8D5",
+          "#F2F0EA",
+          "#FFFFFF"
+        ],
+        "pattern": "subtle panel value drift",
+        "amplitude": 0.04
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "panel-local-uv",
+        "repeat": [
+          1,
+          1
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "match red paint micro detail"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 1.2,
+          "amplitude": 0.03
+        },
+        {
+          "id": "meso",
+          "frequency": 12,
+          "amplitude": 0.018
+        },
+        {
+          "id": "micro",
+          "frequency": 64,
+          "amplitude": 0.006
+        }
+      ],
+      "roughness": {
+        "base": 0.34,
+        "variation": 0.08,
+        "map": "white-composite-independent-roughness"
+      },
+      "metalness": {
+        "base": 0.08,
+        "variation": 0.02
+      },
+      "normal": {
+        "pattern": "fine paint orange peel",
+        "strength": 0.09,
+        "scale": 64
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.18,
+        "contactShadowBias": 0.24,
+        "map": "white-composite-independent-ao"
+      },
+      "localOverrides": [
+        {
+          "region": "stripe-panel-seams",
+          "roughness": 0.4,
+          "evidenceRefs": [
+            "livery-and-material"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carbon",
+      "name": "Exposed woven carbon",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "baseColor": "#101314",
+      "albedo": {
+        "dominant": "#101314",
+        "secondary": [
+          "#07090A",
+          "#293033"
+        ]
+      },
+      "colorVariation": {
+        "palette": [
+          "#07090A",
+          "#101314",
+          "#293033"
+        ],
+        "pattern": "2x2 twill weave",
+        "amplitude": 0.16
+      },
+      "textureResolution": 2048,
+      "textureProjection": {
+        "mode": "object-space-triplanar",
+        "repeat": [
+          8,
+          8
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "consistent 2x2 weave across splitter, floor, diffuser, and wing"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 1.6,
+          "amplitude": 0.05
+        },
+        {
+          "id": "meso",
+          "frequency": 24,
+          "amplitude": 0.035
+        },
+        {
+          "id": "micro",
+          "frequency": 96,
+          "amplitude": 0.012
+        }
+      ],
+      "roughness": {
+        "base": 0.38,
+        "variation": 0.18,
+        "map": "carbon-independent-directional-roughness"
+      },
+      "metalness": {
+        "base": 0.02,
+        "variation": 0.01
+      },
+      "normal": {
+        "pattern": "independent-twill-weave",
+        "strength": 0.24,
+        "scale": 24
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.32,
+        "contactShadowBias": 0.35,
+        "map": "carbon-independent-ao"
+      },
+      "wear": {
+        "edgeWear": 0.06,
+        "scratches": [
+          "splitter-longitudinal abrasion"
+        ],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.05,
+        "cavityBias": 0.25,
+        "color": "#090A0A"
+      },
+      "localOverrides": [
+        {
+          "region": "splitter-leading-edge",
+          "roughness": 0.52,
+          "evidenceRefs": [
+            "front-left-quarter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machined-metal",
+      "name": "Dark machined alloy",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "baseColor": "#444B50",
+      "albedo": {
+        "dominant": "#444B50",
+        "secondary": [
+          "#23272A",
+          "#737D82"
+        ]
+      },
+      "colorVariation": {
+        "palette": [
+          "#23272A",
+          "#444B50",
+          "#737D82"
+        ],
+        "pattern": "radial machining and brushed links",
+        "amplitude": 0.12
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "cylindrical-radial",
+        "repeat": [
+          4,
+          4
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "fine machining remains stable on rims and suspension links"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 1.1,
+          "amplitude": 0.04
+        },
+        {
+          "id": "meso",
+          "frequency": 18,
+          "amplitude": 0.025
+        },
+        {
+          "id": "micro",
+          "frequency": 84,
+          "amplitude": 0.01
+        }
+      ],
+      "roughness": {
+        "base": 0.31,
+        "variation": 0.16,
+        "map": "machined-metal-independent-roughness"
+      },
+      "metalness": {
+        "base": 0.92,
+        "variation": 0.04
+      },
+      "normal": {
+        "pattern": "radial machining",
+        "strength": 0.16,
+        "scale": 84
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.35,
+        "contactShadowBias": 0.4,
+        "map": "machined-metal-independent-ao"
+      },
+      "wear": {
+        "edgeWear": 0.08,
+        "scratches": [
+          "hub service marks"
+        ],
+        "chips": []
+      },
+      "localOverrides": [
+        {
+          "region": "rim-spoke-edges",
+          "roughness": 0.22,
+          "evidenceRefs": [
+            "front-left-quarter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rubber",
+      "name": "Racing tire rubber",
+      "type": "standard",
+      "shaderModel": "MeshStandardMaterial",
+      "baseColor": "#111214",
+      "albedo": {
+        "dominant": "#111214",
+        "secondary": [
+          "#070809",
+          "#26282A"
+        ]
+      },
+      "colorVariation": {
+        "palette": [
+          "#070809",
+          "#111214",
+          "#26282A"
+        ],
+        "pattern": "shoulder wear and sidewall bloom",
+        "amplitude": 0.1
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "cylindrical",
+        "repeat": [
+          6,
+          2
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "sidewall lettering and shoulder texture align radially"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 1.4,
+          "amplitude": 0.06
+        },
+        {
+          "id": "meso",
+          "frequency": 16,
+          "amplitude": 0.03
+        },
+        {
+          "id": "micro",
+          "frequency": 72,
+          "amplitude": 0.014
+        }
+      ],
+      "roughness": {
+        "base": 0.82,
+        "variation": 0.12,
+        "map": "rubber-independent-roughness"
+      },
+      "metalness": {
+        "base": 0,
+        "variation": 0
+      },
+      "normal": {
+        "pattern": "rubber grain and shoulder tread",
+        "strength": 0.28,
+        "scale": 48
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.28,
+        "contactShadowBias": 0.45,
+        "map": "rubber-independent-ao"
+      },
+      "wear": {
+        "edgeWear": 0.03,
+        "scratches": [],
+        "chips": []
+      },
+      "dirt": {
+        "amount": 0.07,
+        "cavityBias": 0.18,
+        "color": "#2A2928"
+      },
+      "localOverrides": [
+        {
+          "region": "contact-patch",
+          "roughness": 0.68,
+          "evidenceRefs": [
+            "front-left-quarter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canopy-glass",
+      "name": "Smoke-tinted canopy glass",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "baseColor": "#182127",
+      "albedo": {
+        "dominant": "#182127",
+        "secondary": [
+          "#080C10",
+          "#4B5B63"
+        ]
+      },
+      "colorVariation": {
+        "palette": [
+          "#080C10",
+          "#182127",
+          "#4B5B63"
+        ],
+        "pattern": "broad environment reflection",
+        "amplitude": 0.05
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "cylindrical",
+        "repeat": [
+          1,
+          1
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "clean untiled canopy response"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 1.1,
+          "amplitude": 0.02
+        },
+        {
+          "id": "meso",
+          "frequency": 10,
+          "amplitude": 0.008
+        },
+        {
+          "id": "micro",
+          "frequency": 64,
+          "amplitude": 0.003
+        }
+      ],
+      "roughness": {
+        "base": 0.12,
+        "variation": 0.045,
+        "map": "canopy-independent-roughness"
+      },
+      "metalness": {
+        "base": 0,
+        "variation": 0
+      },
+      "normal": {
+        "pattern": "very-fine cleaned-glass waviness",
+        "strength": 0.025,
+        "scale": 64
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.12,
+        "contactShadowBias": 0.2,
+        "map": "canopy-independent-ao"
+      },
+      "localOverrides": [
+        {
+          "region": "ceramic-border",
+          "roughness": 0.46,
+          "evidenceRefs": [
+            "front-left-quarter"
+          ]
+        }
+      ],
+      "shaderNotes": [
+        "Use transmission 0.48, opacity 0.72, clearcoat 1.0, and environment reflections while preserving cockpit readability."
+      ]
+    },
+    {
+      "id": "brake-steel",
+      "name": "Heat-cycled brake steel",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "baseColor": "#6E7170",
+      "albedo": {
+        "dominant": "#6E7170",
+        "secondary": [
+          "#303332",
+          "#A28B70",
+          "#62536D"
+        ]
+      },
+      "colorVariation": {
+        "palette": [
+          "#303332",
+          "#6E7170",
+          "#A28B70",
+          "#62536D"
+        ],
+        "pattern": "radial machining and heat tint",
+        "amplitude": 0.18
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "radial",
+        "repeat": [
+          5,
+          5
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "radial marks align with rotor rotation"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 1.2,
+          "amplitude": 0.07
+        },
+        {
+          "id": "meso",
+          "frequency": 20,
+          "amplitude": 0.032
+        },
+        {
+          "id": "micro",
+          "frequency": 96,
+          "amplitude": 0.012
+        }
+      ],
+      "roughness": {
+        "base": 0.42,
+        "variation": 0.2,
+        "map": "brake-steel-independent-roughness"
+      },
+      "metalness": {
+        "base": 0.96,
+        "variation": 0.03
+      },
+      "normal": {
+        "pattern": "radial machining and drilled recesses",
+        "strength": 0.2,
+        "scale": 64
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.42,
+        "contactShadowBias": 0.45,
+        "map": "brake-steel-independent-ao"
+      },
+      "wear": {
+        "edgeWear": 0.12,
+        "scratches": [
+          "radial pad tracks"
+        ],
+        "chips": []
+      },
+      "localOverrides": [
+        {
+          "region": "outer-rotor-ring",
+          "roughness": 0.32,
+          "evidenceRefs": [
+            "front-left-quarter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glow",
+      "name": "Blue-white light emission",
+      "type": "physical",
+      "shaderModel": "MeshPhysicalMaterial",
+      "baseColor": "#DDF8FF",
+      "albedo": {
+        "dominant": "#DDF8FF",
+        "secondary": [
+          "#8DD9FF",
+          "#FFFFFF"
+        ]
+      },
+      "colorVariation": {
+        "palette": [
+          "#8DD9FF",
+          "#DDF8FF",
+          "#FFFFFF"
+        ],
+        "pattern": "lens strip gradient",
+        "amplitude": 0.08
+      },
+      "textureResolution": 1024,
+      "textureProjection": {
+        "mode": "planar",
+        "repeat": [
+          1,
+          1
+        ],
+        "anisotropy": 8,
+        "texelDensityIntent": "continuous blade-light gradient"
+      },
+      "surfaceFrequencyBands": [
+        {
+          "id": "macro",
+          "frequency": 1.1,
+          "amplitude": 0.03
+        },
+        {
+          "id": "meso",
+          "frequency": 8,
+          "amplitude": 0.01
+        },
+        {
+          "id": "micro",
+          "frequency": 48,
+          "amplitude": 0.004
+        }
+      ],
+      "roughness": {
+        "base": 0.18,
+        "variation": 0.06,
+        "map": "glow-lens-independent-roughness"
+      },
+      "metalness": {
+        "base": 0,
+        "variation": 0
+      },
+      "normal": {
+        "pattern": "lens micro-rib",
+        "strength": 0.08,
+        "scale": 48
+      },
+      "ambientOcclusion": {
+        "cavityStrength": 0.16,
+        "contactShadowBias": 0.18,
+        "map": "glow-lens-independent-ao"
+      },
+      "localOverrides": [
+        {
+          "region": "lamp-inner-edge",
+          "roughness": 0.1,
+          "evidenceRefs": [
+            "front-left-quarter"
+          ]
+        }
+      ],
+      "shaderNotes": [
+        "Use restrained emissive intensity so bloom does not erase the blade geometry."
+      ]
+    }
+  ],
+  "repetitionSystems": [
+    {
+      "id": "wheel-corners",
+      "componentRef": "running-gear",
+      "count": 4,
+      "distribution": "mirrored front/rear axle corners with wider rear tire depth",
+      "variation": "front steering pivots; rear fixed toe",
+      "evidenceRefs": [
+        "front-left-quarter"
+      ]
+    },
+    {
+      "id": "rim-spokes",
+      "componentRef": "front-wheel-system",
+      "count": 44,
+      "distribution": "11 paired spoke openings per wheel",
+      "variation": "shared deterministic radial spacing",
+      "evidenceRefs": [
+        "front-left-quarter"
+      ]
+    },
+    {
+      "id": "panel-fasteners",
+      "componentRef": "body-shell",
+      "count": 48,
+      "distribution": "sparse along panel seams, splitter mounts, canopy boundary, and wing endplates",
+      "variation": "size varies by assembly and inspection importance",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    },
+    {
+      "id": "diffuser-tunnels",
+      "componentRef": "diffuser",
+      "count": 4,
+      "distribution": "symmetric expanding channels under rear floor",
+      "variation": "outer tunnels slightly wider",
+      "evidenceRefs": [
+        "full-object"
+      ]
+    }
+  ],
+  "buildPasses": [
+    {
+      "id": "blockout",
+      "goal": "Match macro silhouette and proportions.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Silhouette reads correctly without materials.",
+        "Quality contract has named all required macro feature groups before code generation.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "structural-pass",
+      "goal": "Build the component hierarchy implied by the pre-spec complexity assessment.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro, meso, and repeated structures meet qualityContract.minimumSpecDepth.",
+        "Parent-child relations, joints, seams, sockets, and contact points are explicit.",
+        "Every attached child appendage/connector has parentSocket, localStart/localEnd, contactType, embedDepth or overlap, and gapTolerance.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "form-refinement",
+      "goal": "Refine shape, deformation, bevels, tapers, curves, asymmetry, and visible local geometry.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Important visible forms are represented in component geometryDescriptor, deformations, localFeatures, or repetitionSystems.",
+        "Endpoint-based child parts are rooted at their attachment sockets and do not visibly float away from parents.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "material-pass",
+      "goal": "Match material color, roughness, bump, and local variation.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Reference-derived albedo palette records dominant, secondary, and accent colors per visible material.",
+        "Each important material defines roughness variation and at least one normal/bump/displacement response.",
+        "Local material overrides, dirt/wear/stains/moss/chips/scratches or equivalent masks are tied to evidenceRefs.",
+        "Thin, transparent, reflective, wet, or fibrous materials document alpha/transmission/clearcoat/metalness/fiber response when relevant.",
+        "Generated preview uses procedural albedo/roughness/bump texture or vertex color variation instead of one flat color.",
+        "Generated preview uses independent PBR maps at 1024px or higher for the quality-first tier.",
+        "If source pixels are available, referencePbr extraction passed at confidence >= 0.7 or the pass is stopped/requesting better references.",
+        "Macro, meso, and micro surface frequency bands are visible at the intended review distance without obvious tiling.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "surface-pass",
+      "goal": "Add procedural surface locality such as normal/bump/displacement, AO, dirt, stains, chips, grain, moss, scratches, and wear.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Every required material feature group has local overrides or surfaceDetail tied to evidenceRefs.",
+        "A grazing-angle close-up proves that normal/height detail breaks highlights naturally and does not read as smooth plastic.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "lighting-pass",
+      "goal": "Make material and form readable under neutral turntable lighting plus optional reference lighting.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "lightingFromPhoto identifies key light direction/color/intensity, fill light, rim or environment light, and ambient color.",
+        "Exposure, tone mapping, background color/gradient, shadow softness, and contact shadow behavior are specified.",
+        "Lighting does not hide geometry/material gaps and screenshots can be compared fairly to the reference.",
+        "Neutral, grazing, and reference-matched lighting checks distinguish material errors from lighting errors.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "interaction-pass",
+      "goal": "Make the model ready for future animation, transformation, physics, or destruction.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Macro and movable meso components have stable pivot nodes.",
+        "Sockets, collider proxies, and destruction metadata are present for future runtime actions.",
+        "AI vision comparison score meets selfCorrectLoop.visualAcceptance.threshold."
+      ]
+    },
+    {
+      "id": "optimization-pass",
+      "goal": "Protect runtime performance after visual fidelity is accepted.",
+      "componentRefs": [
+        "root"
+      ],
+      "acceptance": [
+        "Triangle count, draw calls, instancing, LOD strategy, and FPS target are documented or verified.",
+        "Repeated detail is instanced or simplified where possible without breaking silhouette/material believability."
+      ]
+    }
+  ],
+  "visualEvidence": [
+    {
+      "timestamp": "2026-07-14T08:20:54.803723+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.25,
+      "aiVisionScore": null,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [],
+      "referenceScreenshot": "public/reference/toyota-8-reference.png",
+      "renderScreenshot": "",
+      "comparisonImage": "",
+      "cameraView": "side / supplied front-left three-quarter",
+      "notes": "Recorded as refine-code; no continue gate is claimed because the in-app Browser screenshot channel is unavailable.",
+      "aiVisionNotes": ""
+    }
+  ],
+  "reviewHistory": [
+    {
+      "timestamp": "2026-07-14T08:20:54.803723+00:00",
+      "passId": "blockout",
+      "estimatedFidelity": 0.25,
+      "aiVisionScore": null,
+      "visualAcceptanceThreshold": 0.7,
+      "layerScores": {},
+      "featureReviews": [],
+      "action": "refine-code",
+      "summary": "User rejected the first generic primitive blockout as visually unlike the reference",
+      "matched": [
+        "long low bounding box",
+        "four-wheel layout",
+        "red-white palette present"
+      ],
+      "mismatches": [
+        "ellipsoid fenders read as blobs",
+        "rounded-box sidepods lack undercut channels",
+        "full-sphere canopy breaks the teardrop roofline",
+        "orthographic side view does not match the supplied three-quarter reference",
+        "livery identity is too sparse"
+      ],
+      "specFixes": [],
+      "codeFixes": [
+        "replace primitive blobs with longitudinal lofts",
+        "add wheel-arch void rings and side tunnels",
+        "use an upper-hemisphere canopy and fairing",
+        "add reference-matched perspective camera",
+        "add number 8 Toyota Denso WEC markings"
+      ],
+      "evidence": [
+        "direct user visual feedback on the live Vite render",
+        "public/reference/toyota-8-reference.png"
+      ],
+      "visualEvidence": {
+        "referenceScreenshot": "public/reference/toyota-8-reference.png",
+        "renderScreenshot": "",
+        "comparisonImage": "",
+        "cameraView": "side / supplied front-left three-quarter",
+        "notes": "Recorded as refine-code; no continue gate is claimed because the in-app Browser screenshot channel is unavailable.",
+        "aiVisionNotes": ""
+      }
+    }
+  ],
+  "lodPlan": [
+    {
+      "tier": "near",
+      "distance": 0,
+      "strategy": "full component tree and material layers"
+    },
+    {
+      "tier": "far",
+      "distance": 30,
+      "strategy": "merge static components and reduce local feature geometry"
+    }
+  ],
+  "performanceBudget": {
+    "qualityPriority": "reference-fidelity",
+    "targetTriangles": 220000,
+    "maxDrawCalls": 120,
+    "textureSize": 2048,
+    "fpsTarget": 50,
+    "optimizationPolicy": "Reach accepted visual fidelity first, then optimize without removing reference-critical geometry or surface layers."
+  },
+  "lightingFromPhoto": [
+    "Key light: large soft neutral-white source from upper front-left, intensity target 3.2, soft 2048px shadow map.",
+    "Fill light: broad cool-white hemisphere/environment reflection around intensity 1.4 to reveal carbon and dark wheel cavities.",
+    "Rim light: low cool-white rear-right source around intensity 0.6 separating the dorsal fin and rear wing.",
+    "ACES filmic tone mapping with exposure near 0.94 for the reference view; neutral and grazing presets use independent exposure targets.",
+    "Pale warm-gray studio background with soft contact shadow and ground ambient occlusion beneath splitter, tires, and diffuser."
+  ],
+  "proceduralStrategy": [
+    "Block out macro silhouette first.",
+    "Add component hierarchy and joints.",
+    "Create stable pivot groups, sockets, collider proxies, and destruction metadata before visual polish.",
+    "Refine forms with bevels, tapers, bends, and procedural noise.",
+    "Run reference PBR extraction for important source-image materials and stop when confidence is below the target threshold.",
+    "Add material variation before adding expensive micro-geometry."
+  ],
+  "animationAnchors": [
+    "root pivot node supports whole-object translation, rotation, scale, and visibility changes",
+    "component pivot groups support later local transforms without rebuilding geometry"
+  ],
+  "destructionAnchors": [
+    "actionProfile.destruction.fractureGroup marks detachable or breakable component sets",
+    "component seams and sockets define plausible break points instead of random explosions"
+  ],
+  "risks": [
+    "Single view hides rear, right-side, underside, suspension hard points, and hybrid power-unit packaging; these remain plausible inferred structure.",
+    "Reference resolution is insufficient for exact sponsor typography and fastener placement; decals are generated approximations.",
+    "Precision detachment raises draw calls; optimization must preserve movable boundaries and instance only within an assembly.",
+    "Full-image PBR extraction includes baked lighting and multiple materials; only the red-body evidence reached the accepted confidence gate and still requires browser look-dev review."
+  ]
+}
