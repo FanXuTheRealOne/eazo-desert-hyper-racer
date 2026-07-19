@@ -1,6 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 
-export function buildMcpServer(_userId: string): McpServer {
+export function buildMcpServer(userId: string): McpServer {
+  void userId;
   const server = new McpServer({
     name: "eazo-mcp",
     version: "1.0.0",

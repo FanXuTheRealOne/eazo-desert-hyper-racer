@@ -2,7 +2,7 @@
   "common": {
     "signIn": "登录",
     "signOut": "退出登录",
-    "loading": "加载中…",
+    "loading": "加载中...",
     "on": "开",
     "off": "关",
     "close": "关闭",
@@ -20,6 +20,47 @@
     "enUS": "English",
     "zhCN": "中文"
   },
+  "racer": {
+    "title": "沙漠超级赛车",
+    "canvasLabel": "交互式 3D 沙漠耐力赛车模拟",
+    "loadingTitle": "正在同步沙漠赛道",
+    "loadingSubtitle": "THREE.JS 环境 / EAZO 版本",
+    "autopilot": "自动巡航",
+    "velocity": "速度",
+    "ready": "就绪",
+    "controlsLabel": "模拟控制",
+    "auto": "自动",
+    "cruise": "巡航",
+    "camera": "镜头",
+    "change": "切换",
+    "car": "赛车",
+    "view": "检视",
+    "model": "模型",
+    "sculpt": "拆解",
+    "lab": "实验室",
+    "full": "全屏",
+    "screen": "显示",
+    "assembled": "已组装",
+    "explodedView": "爆炸视图",
+    "componentTree": "组件树",
+    "noPartSelected": "未选择零件",
+    "partTreeLabel": "可拆卸组件树",
+    "detach": "拆下",
+    "hide": "隐藏",
+    "snapPart": "复位零件",
+    "reassembleAll": "全部复位",
+    "sculptHint": "拖拽零件移动，拖拽空白旋转，滚轮缩放",
+    "returnDriving": "返回驾驶",
+    "accelerate": "加速",
+    "brake": "制动",
+    "steer": "转向",
+    "vehicle": "车型",
+    "disassemble": "拆解",
+    "reset": "重置",
+    "fullscreen": "全屏",
+    "languageAction": "切换语言",
+    "soundAction": "切换沙漠脉冲声音"
+  },
   "errors": {
     "notFound": {
       "code": "404",
@@ -32,38 +73,6 @@
       "description": "发生了意外错误。你可以重试，或返回首页继续。",
       "tryAgain": "重试",
       "backHome": "返回首页"
-    }
-  },
-  "starter": {
-    "badge": "Eazo 应用模板",
-    "title": "用 Eazo 构建你的下一个应用",
-    "subtitle": "演示代码已移除。你现在拥有干净的基础：认证、数据访问与平台能力已就绪，可直接开发产品功能。",
-    "steps": {
-      "readDocs": {
-        "title": "阅读文档",
-        "desc": "打开 AGENTS.md 与 README.md，了解模板架构与约定。",
-        "code": "AGENTS.md + README.md"
-      },
-      "replacePage": {
-        "title": "替换本页",
-        "desc": "将产品 UI 放到 src/components 下，并保持 page.tsx 为薄入口。",
-        "code": "src/app/page.tsx"
-      },
-      "firstFeature": {
-        "title": "开发第一个功能",
-        "desc": "在 src/app/api 添加接口，并通过 src/lib/api 中的类型化 helper 调用。",
-        "code": "src/app/api/*"
-      },
-      "translations": {
-        "title": "补充翻译",
-        "desc": "在 src/i18n/locales 编辑中英文文案；layout 已接入 LanguageSwitcher 与 I18nProvider。",
-        "code": "src/i18n/locales/"
-      }
-    },
-    "nextCommand": {
-      "title": "下一步命令",
-      "desc": "启动开发服务器，实时迭代你的产品。",
-      "command": "bun dev"
     }
   }
 }

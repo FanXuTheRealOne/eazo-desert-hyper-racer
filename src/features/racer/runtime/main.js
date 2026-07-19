@@ -12,6 +12,26 @@ import { RaceWorld } from './world.js';
 
 let started = false;
 
+const UI_COPY = {
+  en: {
+    active: 'ACTIVE', assembled: 'ASSEMBLED', autopilot: 'AUTOPILOT', braking: 'BRAKING',
+    cruise: 'CRUISE', exploded: 'EXPLODED', free: 'FREE', inspection: 'MODEL INSPECTION',
+    lab: 'LAB', locked: 'LOCKED', manual: 'MANUAL DRIVE', noPart: 'NO PART SELECTED',
+    partsRemoved: 'PARTS REMOVED', ready: 'READY', return: 'RETURN', safety: 'SAFETY',
+  },
+  zh: {
+    active: '运行', assembled: '已组装', autopilot: '自动巡航', braking: '制动',
+    cruise: '巡航', exploded: '已展开', free: '已脱离', inspection: '模型检视',
+    lab: '实验室', locked: '已锁定', manual: '手动驾驶', noPart: '未选择零件',
+    partsRemoved: '零件已拆下', ready: '就绪', return: '返回', safety: '安全件',
+  },
+};
+
+function uiCopy(key) {
+  const locale = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+  return UI_COPY[locale][key];
+}
+
 export function startRacer() {
 if (started) return;
 started = true;
@@ -361,7 +381,7 @@ function refreshSculptUI() {
   ui.sculptPanel.hidden = !active;
   document.body.classList.toggle('sculpting', active);
   ui.sculptButton.disabled = state.vehicleVariant !== 'toyota8';
-  ui.sculptButton.querySelector('small').textContent = active ? 'RETURN' : 'LAB';
+  ui.sculptButton.querySelector('small').textContent = active ? uiCopy('return') : uiCopy('lab');
   if (!active) return;
 
   const parts = sculptLab.listParts().filter((part) => part.detachable);
@@ -369,23 +389,26 @@ function refreshSculptUI() {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.partId = part.id;
+    button.setAttribute('data-control-id', 'sculpt-part-select');
     button.setAttribute('role', 'treeitem');
     button.classList.toggle('is-selected', part.id === sculptLab.state.selectedId);
     button.classList.toggle('is-detached', !part.attached || !part.visible);
     const name = document.createElement('span');
     name.textContent = part.id.replaceAll('-', ' ').toUpperCase();
     const status = document.createElement('small');
-    status.textContent = part.safetyCritical ? 'SAFETY' : part.attached ? 'LOCKED' : 'FREE';
+    status.textContent = part.safetyCritical ? uiCopy('safety') : part.attached ? uiCopy('locked') : uiCopy('free');
     button.append(name, status);
     return button;
   }));
 
   const selected = sculptLab.state.selectedId;
-  ui.selectedPart.textContent = selected ? selected.replaceAll('-', ' ').toUpperCase() : 'NO PART SELECTED';
+  ui.selectedPart.textContent = selected ? selected.replaceAll('-', ' ').toUpperCase() : uiCopy('noPart');
   ui.explodeRange.value = String(Math.round(sculptLab.state.explosion * 100));
   ui.explodeValue.textContent = `${String(Math.round(sculptLab.state.explosion * 100)).padStart(3, '0')}%`;
   const ready = canExitSculptLab(sculptLab.state.runtime);
-  ui.sculptStatus.textContent = ready ? (sculptLab.state.explosion > 0 ? 'EXPLODED' : 'ASSEMBLED') : 'PARTS REMOVED';
+  ui.sculptStatus.textContent = ready
+    ? (sculptLab.state.explosion > 0 ? uiCopy('exploded') : uiCopy('assembled'))
+    : uiCopy('partsRemoved');
   ui.detachPart.disabled = !selected;
   ui.hidePart.disabled = !selected;
   ui.reassemblePart.disabled = !selected;
@@ -467,17 +490,19 @@ function updateUI() {
   const kph = Math.round(state.speed * 3.6);
   ui.speed.textContent = String(kph).padStart(3, '0');
   ui.speedFill.style.width = `${Math.min(100, state.speed / state.maxSpeed * 100)}%`;
-  ui.gear.textContent = state.brake > 0.2 ? 'REGEN // BRAKING' : state.speed > 1 ? 'E-DRIVE // ACTIVE' : 'E-DRIVE // READY';
+  ui.gear.textContent = state.brake > 0.2
+    ? `REGEN // ${uiCopy('braking')}`
+    : state.speed > 1 ? `E-DRIVE // ${uiCopy('active')}` : `E-DRIVE // ${uiCopy('ready')}`;
   ui.camera.textContent = state.inspecting
     ? `${studioViews[studioViewIndex] === 'reference' ? 'MATCH' : 'ORTHO'} // ${studioViews[studioViewIndex].toUpperCase()}`
     : cameraModes[state.cameraIndex].name;
   ui.distance.textContent = `${(state.distance / 1000).toFixed(1).padStart(5, '0')} KM`;
-  const status = state.autopilot ? 'AUTOPILOT' : 'MANUAL DRIVE';
-  ui.driveState.querySelector('span').textContent = state.inspecting ? 'MODEL INSPECTION' : status;
+  const status = state.autopilot ? uiCopy('autopilot') : uiCopy('manual');
+  ui.driveState.querySelector('span').textContent = state.inspecting ? uiCopy('inspection') : status;
   ui.driveState.classList.toggle('manual', !state.autopilot);
-  ui.autoButton.querySelector('small').textContent = state.autopilot ? 'ACTIVE' : 'CRUISE';
+  ui.autoButton.querySelector('small').textContent = state.autopilot ? uiCopy('active') : uiCopy('cruise');
   ui.vehicleButton.querySelector('small').textContent = VEHICLE_LABELS[state.vehicleVariant];
-  ui.inspectButton.querySelector('small').textContent = state.inspecting ? 'RETURN' : 'MODEL';
+  ui.inspectButton.querySelector('small').textContent = state.inspecting ? uiCopy('return') : 'MODEL';
   ui.sculptButton.disabled = state.vehicleVariant !== 'toyota8';
 }
 
@@ -554,6 +579,10 @@ document.addEventListener('visibilitychange', () => {
   lastFrameTime = performance.now();
 });
 document.addEventListener('fullscreenchange', onResize);
+window.addEventListener('racer-locale-changed', () => {
+  refreshSculptUI();
+  updateUI();
+});
 
 ui.autoButton.addEventListener('click', toggleAutopilot);
 ui.cameraButton.addEventListener('click', cycleCamera);
