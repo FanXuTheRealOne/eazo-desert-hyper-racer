@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "plugin_version": "0.1.10",
+  "status": "in_progress",
+  "stage": "build",
+  "stage_history": [
+    { "stage": "preflight", "status": "complete", "entered_at": "2026-07-19T15:22:47Z" },
+    { "stage": "design", "status": "complete", "entered_at": "2026-07-19T15:23:00Z" },
+    { "stage": "build", "status": "in_progress", "entered_at": "2026-07-19T15:24:00Z" }
+  ],
+  "started_at": "2026-07-19T15:22:47Z",
+  "updated_at": "2026-07-19T15:24:00Z",
+  "starter": {
+    "source": "https://github.com/EazoAI/eazo-creator-nextjs-template.git",
+    "branch": "main",
+    "commit": "7660651751de3c6ac4ede5a0bcca323d5366056f"
+  },
+  "artifacts": {
+    "product_spec": { "artifact_type": "json", "path": "product-spec.json", "source_reference": "references/product-spec-schema.md", "status": "ready", "updated_at": "2026-07-19T15:24:00Z" },
+    "ui_reference": { "artifact_type": "image", "path": "design/ui-reference.png", "source_reference": "source app mobile capture", "status": "ready", "updated_at": "2026-07-19T15:24:00Z" },
+    "design_tokens": { "artifact_type": "json", "path": "design/design-tokens.json", "source_reference": "references/design-system-schema.md", "status": "ready", "updated_at": "2026-07-19T15:24:00Z" },
+    "interaction_map": { "artifact_type": "json", "path": "design/interaction-map.json", "source_reference": "references/interaction-map-schema.md", "status": "ready", "updated_at": "2026-07-19T15:24:00Z" },
+    "asset_library": { "artifact_type": "json", "path": "design/asset-library.json", "source_reference": "references/asset-library-schema.md", "status": "ready", "updated_at": "2026-07-19T15:24:00Z" }
+  },
+  "verification": [],
+  "review_cycles": 0,
+  "preview_url": null
+}

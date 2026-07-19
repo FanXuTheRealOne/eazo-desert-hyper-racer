@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "name": "Desert Hyper Racer",
+  "slug": "eazo-desert-hyper-racer",
+  "app_kind": "experiential",
+  "summary": "A real-time Three.js desert endurance racing and vehicle sculpting experience.",
+  "target_user": "Motorsport and interactive 3D enthusiasts using desktop or mobile browsers.",
+  "core_problem": "High-fidelity browser racing demos rarely combine immediate driving, vehicle inspection, and semantic part sculpting in one focused experience.",
+  "primary_loop": [
+    "Enter the desert raceway",
+    "Drive or enable autopilot",
+    "Switch vehicle and camera",
+    "Inspect or sculpt the Toyota 8",
+    "Return to the race"
+  ],
+  "features": [
+    {
+      "id": "race-simulation",
+      "name": "Real-time race simulation",
+      "acceptance": ["A user can drive with keyboard or pointer controls and can toggle autopilot"]
+    },
+    {
+      "id": "vehicle-switching",
+      "name": "Three vehicle variants",
+      "acceptance": ["A user can cycle through Y2K, Endurance 50, and Toyota 8 without reloading"]
+    },
+    {
+      "id": "camera-inspection",
+      "name": "Race cameras and model inspection",
+      "acceptance": ["A user can cycle four race cameras and enter or leave the model inspection view"]
+    },
+    {
+      "id": "sculpt-lab",
+      "name": "Toyota 8 Sculpt Lab",
+      "acceptance": ["A user can explode, select, detach, hide, move, snap, and reassemble semantic Toyota 8 parts"]
+    },
+    {
+      "id": "language-switching",
+      "name": "English / Chinese switch",
+      "acceptance": ["A user can switch product UI copy between English and Chinese without leaving the app"]
+    },
+    {
+      "id": "ambient-bgm",
+      "name": "Desert pulse BGM",
+      "acceptance": ["A user can start and stop a restrained procedural ambient loop from a mapped control"]
+    }
+  ],
+  "screens": [
+    {
+      "id": "raceway",
+      "purpose": "Drive, inspect, and sculpt the three endurance vehicles",
+      "states": ["loading", "running", "paused", "inspection", "sculpting"]
+    }
+  ],
+  "capabilities": {
+    "auth": false,
+    "database": false,
+    "ai": false,
+    "memory": false,
+    "notifications": false,
+    "mcp": false
+  },
+  "locales": ["en-US", "zh-CN"],
+  "copy_direction": {
+    "en-US": "Compact motorsport telemetry with clear technical labels",
+    "zh-CN": "紧凑、克制、清晰的赛车遥测语气"
+  },
+  "audio": {
+    "bgm_required": true,
+    "mood": "Low desert wind, restrained engine pulse, no vocals",
+    "user_control": "BGM starts off and can only begin after the mapped sound control is activated"
+  },
+  "exclusions": ["Account gate", "Database persistence", "AI chat", "Social feed", "Changes to existing simulation behavior"]
+}

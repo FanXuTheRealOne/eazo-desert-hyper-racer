@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0",
+  "controls": [
+    {
+      "id": "race-drive-surface",
+      "screen": "raceway",
+      "control_type": "gesture_surface",
+      "label": { "en-US": "Drive surface", "zh-CN": "驾驶区域" },
+      "feature_id": "race-simulation",
+      "action": "Steer and apply throttle or braking with pointer and touch gestures",
+      "destination": "raceway:running",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
+      "acceptance": "Pointer and touch gestures update the existing steering and pedal inputs"
+    },
+    {
+      "id": "race-toggle-autopilot",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Auto cruise", "zh-CN": "自动巡航" },
+      "feature_id": "race-simulation",
+      "action": "Toggle autopilot without resetting speed or distance",
+      "destination": "raceway:running",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
+      "acceptance": "Autopilot status and drive-state label update immediately"
+    },
+    {
+      "id": "race-cycle-camera",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Change camera", "zh-CN": "切换镜头" },
+      "feature_id": "camera-inspection",
+      "action": "Cycle to the next race or studio camera",
+      "destination": "raceway:running",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
+      "acceptance": "The next camera view is rendered and its label is shown"
+    },
+    {
+      "id": "race-cycle-vehicle",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Change car", "zh-CN": "切换赛车" },
+      "feature_id": "vehicle-switching",
+      "action": "Cycle to the next vehicle variant",
+      "destination": "raceway:running",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
+      "acceptance": "The next vehicle replaces the current one without reloading"
+    },
+    {
+      "id": "race-toggle-inspection",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "View model", "zh-CN": "检视模型" },
+      "feature_id": "camera-inspection",
+      "action": "Enter or leave model inspection",
+      "destination": "raceway:inspection",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "inspection" },
+      "acceptance": "The environment and active camera switch between race and studio presentation"
+    },
+    {
+      "id": "race-toggle-sculpt-lab",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Sculpt Lab", "zh-CN": "拆解实验室" },
+      "feature_id": "sculpt-lab",
+      "action": "Enter or leave Toyota 8 Sculpt Lab",
+      "destination": "raceway:sculpting",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
+      "acceptance": "The control is enabled only for Toyota 8 and opens the semantic part workspace"
+    },
+    {
+      "id": "race-toggle-fullscreen",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Fullscreen", "zh-CN": "全屏" },
+      "feature_id": "race-simulation",
+      "action": "Enter or leave browser fullscreen",
+      "destination": "raceway:running",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
+      "acceptance": "Fullscreen state toggles when the browser permits it"
+    },
+    {
+      "id": "sculpt-explosion",
+      "screen": "raceway",
+      "control_type": "range",
+      "label": { "en-US": "Exploded view", "zh-CN": "爆炸视图" },
+      "feature_id": "sculpt-lab",
+      "action": "Set the deterministic assembly explosion amount",
+      "destination": "raceway:sculpting",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
+      "acceptance": "All detachable parts move continuously between assembled and exploded positions"
+    },
+    {
+      "id": "sculpt-part-select",
+      "screen": "raceway",
+      "control_type": "tree_item",
+      "label": { "en-US": "Select component", "zh-CN": "选择组件" },
+      "feature_id": "sculpt-lab",
+      "action": "Select one semantic part from the component tree",
+      "destination": "raceway:sculpting",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
+      "acceptance": "The matching mesh and tree row become selected"
+    },
+    {
+      "id": "sculpt-detach-part",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Detach", "zh-CN": "拆下" },
+      "feature_id": "sculpt-lab",
+      "action": "Detach the selected component",
+      "destination": "raceway:sculpting",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
+      "acceptance": "The selected detachable component leaves its assembly position"
+    },
+    {
+      "id": "sculpt-hide-part",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Hide", "zh-CN": "隐藏" },
+      "feature_id": "sculpt-lab",
+      "action": "Toggle visibility of the selected component",
+      "destination": "raceway:sculpting",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
+      "acceptance": "The selected component visibility and row status update"
+    },
+    {
+      "id": "sculpt-snap-part",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Snap part", "zh-CN": "复位零件" },
+      "feature_id": "sculpt-lab",
+      "action": "Snap the selected component back into the assembly",
+      "destination": "raceway:sculpting",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
+      "acceptance": "The selected component returns to its authored transform and becomes visible"
+    },
+    {
+      "id": "sculpt-reassemble-all",
+      "screen": "raceway",
+      "control_type": "button",
+      "label": { "en-US": "Reassemble all", "zh-CN": "全部复位" },
+      "feature_id": "sculpt-lab",
+      "action": "Restore every Toyota 8 component",
+      "destination": "raceway:sculpting",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
+      "acceptance": "Every component becomes visible and returns to its authored transform"
+    },
+    {
+      "id": "global-language-toggle",
+      "screen": "raceway",
+      "control_type": "toggle",
+      "label": { "en-US": "中文", "zh-CN": "EN" },
+      "feature_id": "language-switching",
+      "action": "Switch all product copy between English and Chinese",
+      "destination": "raceway:running",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
+      "acceptance": "Product labels switch language without navigation or simulation reset"
+    },
+    {
+      "id": "race-toggle-bgm",
+      "screen": "raceway",
+      "control_type": "toggle",
+      "label": { "en-US": "Sound", "zh-CN": "声音" },
+      "feature_id": "ambient-bgm",
+      "action": "Start or stop the procedural desert pulse after a user gesture",
+      "destination": "raceway:running",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
+      "acceptance": "Audio starts only after activation and stops immediately when toggled off"
+    }
+  ]
+}

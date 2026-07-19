@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "style_lock": "Smoke-gray desert motorsport HUD with warm silver rules, rust accents, compact telemetry, and a full-bleed Three.js raceway",
+  "assets": [
+    {
+      "id": "action-rail-control",
+      "type": "component",
+      "name": "Race action control",
+      "mapped_control_id": "race-toggle-autopilot",
+      "implementation_hint": "62 by 52 pixel smoke-glass control with compact two-line label and rust focus rail"
+    },
+    {
+      "id": "desert-horizon",
+      "type": "background",
+      "name": "Generated desert horizon",
+      "mapped_control_id": null,
+      "implementation_hint": "Use public/assets/desert-horizon.png behind procedural dunes and graphite track"
+    },
+    {
+      "id": "velocity-telemetry",
+      "type": "state",
+      "name": "Velocity telemetry",
+      "mapped_control_id": null,
+      "implementation_hint": "IBM Plex Mono tabular numerals with rust progress rule and smoke-gray backing"
+    },
+    {
+      "id": "eazo-edition-mark",
+      "type": "motif",
+      "name": "Built with Eazo mark",
+      "mapped_control_id": null,
+      "implementation_hint": "Small non-interactive uppercase mark aligned with the existing SOL eyebrow"
+    },
+    {
+      "id": "locale-control",
+      "type": "component",
+      "name": "Language switch",
+      "mapped_control_id": "global-language-toggle",
+      "implementation_hint": "Use the same action-rail geometry and typography as race controls"
+    },
+    {
+      "id": "bgm-control",
+      "type": "component",
+      "name": "Sound toggle",
+      "mapped_control_id": "race-toggle-bgm",
+      "implementation_hint": "Use Volume2 and VolumeX icons with an accessible text label and no autoplay"
+    }
+  ]
+}

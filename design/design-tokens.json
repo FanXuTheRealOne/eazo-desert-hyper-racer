@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "art_direction": "quiet-editorial",
+  "palette": {
+    "canvas": "#171918",
+    "surface": "rgba(39, 41, 39, 0.74)",
+    "ink": "#F0ECE3",
+    "accent": "#D18A4D",
+    "accent_secondary": "#AEC5CA"
+  },
+  "typography": {
+    "display_family": "Instrument Sans",
+    "body_family": "IBM Plex Mono",
+    "scale": {
+      "display": "66/57",
+      "h1": "21/22",
+      "h2": "16/19",
+      "body": "13/18",
+      "caption": "10/13"
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32
+  },
+  "radii": {
+    "sm": 4,
+    "md": 6,
+    "lg": 8
+  },
+  "shadows": {
+    "soft": "0 8px 24px rgba(18, 16, 14, 0.18)",
+    "focus": "0 0 0 2px rgba(209, 138, 77, 0.55)"
+  },
+  "illustration": {
+    "style": "Full-bleed real-time Three.js desert raceway",
+    "density": "Immersive",
+    "subjects": ["Endurance prototype vehicles", "Namibian dunes", "Graphite raceway", "Dust and speed streaks"]
+  },
+  "reference_board": {
+    "layout": "A 390 by 844 mobile gameplay frame showing the full-bleed Toyota 8, safe action rail, telemetry, desert background, and compact control specimens",
+    "component_specimens": ["Action rail button", "Telemetry panel", "Language control", "BGM control"],
+    "decorative_parts": ["Eazo edition mark", "Desert horizon", "Rust speed rule"]
+  },
+  "motion": {
+    "pace": "Fast simulation with restrained interface transitions",
+    "signature": "The vehicle suspension, wheel spin, dust, road streaks, and camera FOV respond continuously to velocity",
+    "durations_ms": {
+      "micro": 120,
+      "standard": 180,
+      "emphasis": 400
+    },
+    "easing": "ease-out"
+  },
+  "audio": {
+    "bgm": true,
+    "mood": "Low desert wind and restrained engine pulse",
+    "interaction": "Starts only after the mapped sound control is activated"
+  },
+  "components": {
+    "button": {
+      "shape": "Compact square with 4px radius",
+      "padding": "8px 6px",
+      "emphasis": "Warm silver border with rust focus rail"
+    },
+    "card": {
+      "surface": "Smoke glass",
+      "border": "1px solid rgba(214, 210, 201, 0.28)"
+    }
+  }
+}
