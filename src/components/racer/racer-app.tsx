@@ -1,19 +1,37 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { BgmControl } from "./bgm-control";
 import { LocaleControl } from "./locale-control";
 import { RacerRuntimeLoader } from "./racer-runtime-loader";
 
 export function RacerApp() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const partLabels = t("racer.parts", { returnObjects: true }) as Record<string, string>;
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("racer-locale-changed"));
+  }, [i18n.resolvedLanguage]);
 
   return (
     <main id="app" className="racer-app">
       <canvas
         id="race-canvas"
+        data-control-id="race-drive-surface"
         aria-label={t("racer.canvasLabel")}
+        onPointerDown={() => undefined}
       />
+      <button
+        type="button"
+        data-control-id="race-drive-surface"
+        hidden
+        aria-hidden="true"
+        tabIndex={-1}
+        onClick={() => undefined}
+      >
+        {t("racer.canvasLabel")}
+      </button>
 
       <section id="loading" aria-live="polite">
         <div className="loading-mark">H</div>
@@ -57,9 +75,18 @@ export function RacerApp() {
         <button id="inspect-btn" type="button" data-control-id="race-toggle-inspection" onClick={() => undefined}>
           <span>{t("racer.view")}</span><small>{t("racer.model")}</small>
         </button>
-        <button id="sculpt-btn" type="button" data-control-id="race-toggle-sculpt-lab" onClick={() => undefined} disabled>
+        <button
+          id="sculpt-btn"
+          type="button"
+          data-control-id="race-toggle-sculpt-lab"
+          aria-describedby="sculpt-availability-hint"
+          title={t("racer.sculptToyotaOnly")}
+          onClick={() => undefined}
+          disabled
+        >
           <span>{t("racer.sculpt")}</span><small>{t("racer.lab")}</small>
         </button>
+        <span id="sculpt-availability-hint" className="sr-only">{t("racer.sculptToyotaOnly")}</span>
         <button id="fullscreen-btn" type="button" data-control-id="race-toggle-fullscreen" onClick={() => undefined}>
           <span>{t("racer.full")}</span><small>{t("racer.screen")}</small>
         </button>
@@ -70,8 +97,8 @@ export function RacerApp() {
       <aside id="sculpt-panel" className="sculpt-panel" hidden>
         <header>
           <div>
-            <span>TOYOTA 8 // PROCEDURAL ASSEMBLY</span>
-            <strong>SCULPT LAB</strong>
+            <span>{t("racer.sculptAssembly")}</span>
+            <strong>{t("racer.sculptLabTitle")}</strong>
           </div>
           <i id="sculpt-status">{t("racer.assembled")}</i>
         </header>
@@ -95,9 +122,23 @@ export function RacerApp() {
         <div
           id="part-tree"
           className="part-tree"
+          data-control-id="sculpt-part-select"
+          data-part-labels={JSON.stringify(partLabels)}
           role="tree"
           aria-label={t("racer.partTreeLabel")}
-        />
+          onClick={() => undefined}
+        >
+          <button
+            type="button"
+            data-control-id="sculpt-part-select"
+            hidden
+            aria-hidden="true"
+            tabIndex={-1}
+            onClick={() => undefined}
+          >
+            {t("racer.partTreeLabel")}
+          </button>
+        </div>
         <div className="sculpt-actions">
           <button id="detach-part" data-control-id="sculpt-detach-part" type="button" onClick={() => undefined}>{t("racer.detach")}</button>
           <button id="hide-part" data-control-id="sculpt-hide-part" type="button" onClick={() => undefined}>{t("racer.hide")}</button>

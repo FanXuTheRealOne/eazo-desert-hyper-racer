@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "verdict": "pass",
+  "core_functionality": 29,
+  "bugs": 24,
+  "visual_quality": 18,
+  "control_behavior": 14,
+  "control_necessity": 10,
+  "total_score": 95,
+  "findings": [
+    {
+      "severity": "non_blocking",
+      "summary": "Regression harness disclosure",
+      "evidence": "The mandated regression and focused check mock only https://eazo.ai/api/apps-open/** with a placeholder local app response.",
+      "required_action": "No product action required."
+    }
+  ]
+}

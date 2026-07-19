@@ -11,7 +11,6 @@ export function LocaleControl() {
 
   async function toggleLocale() {
     await changeLocale(nextLocale);
-    window.dispatchEvent(new CustomEvent("racer-locale-changed"));
   }
 
   return (

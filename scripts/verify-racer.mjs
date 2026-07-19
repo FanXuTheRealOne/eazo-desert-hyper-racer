@@ -22,15 +22,7 @@ async function clickElement(page, selector) {
   }, selector);
 }
 
-async function openRacer(browser, viewport, query) {
-  const context = await browser.newContext({
-    viewport,
-    deviceScaleFactor: 1,
-    hasTouch: viewport.width < 900,
-    isMobile: viewport.width < 900,
-  });
-  const page = await context.newPage();
-  page.setDefaultTimeout(10_000);
+async function mockEazoApp(page) {
   await page.route('https://eazo.ai/api/apps-open/**', (route) => route.fulfill({
     status: 200,
     headers: { 'access-control-allow-origin': '*', 'content-type': 'application/json' },
@@ -46,6 +38,19 @@ async function openRacer(browser, viewport, query) {
       },
     }),
   }));
+}
+
+async function openRacer(browser, viewport, query) {
+  const context = await browser.newContext({
+    viewport,
+    deviceScaleFactor: 1,
+    hasTouch: viewport.width < 900,
+    isMobile: viewport.width < 900,
+  });
+  await context.addInitScript(() => localStorage.setItem('eazo-app.locale.v1', 'en-US'));
+  const page = await context.newPage();
+  page.setDefaultTimeout(10_000);
+  await mockEazoApp(page);
   const errors = [];
   const failedResponses = [];
   page.on('console', (message) => {
@@ -67,6 +72,7 @@ async function verifyDesktop(browser) {
   const run = await openRacer(browser, { width: 1440, height: 900 }, '?test=1&vehicle=toyota8');
   const { page } = run;
   const initial = JSON.parse(await page.evaluate(() => window.render_game_to_text()));
+  const languageBefore = await page.locator('html').getAttribute('lang');
   console.error('verify:desktop:interactions');
 
   await page.keyboard.press('KeyB');
@@ -76,14 +82,24 @@ async function verifyDesktop(browser) {
   await clickElement(page, '#detach-part');
   const detached = JSON.parse(await page.evaluate(() => window.render_game_to_text()));
   await clickElement(page, '#reassemble-all');
+  await clickElement(page, '[data-control-id="global-language-toggle"]');
+  await page.waitForFunction((previous) => document.documentElement.lang !== previous, languageBefore);
+  await page.waitForFunction(() => document.querySelector('#part-tree [data-part-id="canopy"] span')?.textContent === '座舱盖');
+  const languageChinese = await page.locator('html').getAttribute('lang');
+  const chineseSculpt = {
+    heading: await page.locator('#sculpt-panel header strong').textContent(),
+    canopy: await page.locator('#part-tree [data-part-id="canopy"] span').textContent(),
+    canvasControl: await page.locator('#race-canvas').getAttribute('data-control-id'),
+  };
+  await clickElement(page, '[data-control-id="global-language-toggle"]');
+  await page.waitForFunction((previous) => document.documentElement.lang !== previous, languageChinese);
+  const languageFinal = await page.locator('html').getAttribute('lang');
   await page.keyboard.press('KeyB');
   await page.keyboard.press('KeyX');
   await clickElement(page, '#vehicle-btn');
+  const sculptDisabled = await page.locator('#sculpt-btn').isDisabled();
+  const sculptDisabledReason = await page.locator('#sculpt-btn').getAttribute('title');
   await page.keyboard.press('KeyC');
-  const languageBefore = await page.locator('html').getAttribute('lang');
-  await clickElement(page, '[data-control-id="global-language-toggle"]');
-  await page.waitForFunction((previous) => document.documentElement.lang !== previous, languageBefore);
-  const languageAfter = await page.locator('html').getAttribute('lang');
   await clickElement(page, '[data-control-id="race-toggle-bgm"]');
   const bgmOn = await page.locator('[data-control-id="race-toggle-bgm"]').getAttribute('aria-pressed');
   await clickElement(page, '[data-control-id="race-toggle-bgm"]');
@@ -102,11 +118,32 @@ async function verifyDesktop(browser) {
     sculpt: { mode: sculpt.mode, parts: sculpt.sculptLab.detachableParts },
     detached: { ready: detached.sculptLab.attachmentReady, selected: detached.sculptLab.selectedPart },
     final: { mode: final.mode, vehicle: final.vehicleVariant, camera: final.camera.mode },
-    language: [languageBefore, languageAfter],
+    language: [languageBefore, languageChinese, languageFinal],
+    chineseSculpt,
+    sculptDisabled,
+    sculptDisabledReason,
     bgm: [bgmOn, bgmOff],
     errors: run.errors,
     failedResponses: run.failedResponses,
   };
+}
+
+async function verifyErrorRecovery(browser) {
+  console.error('verify:error-recovery:open');
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await context.addInitScript(() => localStorage.setItem('eazo-app.locale.v1', 'en-US'));
+  const page = await context.newPage();
+  page.setDefaultTimeout(15_000);
+  await mockEazoApp(page);
+  await page.goto(`${baseUrl}/?test=1&vehicle=toyota8&runtimeError=1`, { waitUntil: 'commit', timeout: 60_000 });
+  await page.locator('[data-control-id="error-retry"]').waitFor();
+  const retryVisible = await page.locator('[data-control-id="error-retry"]').isVisible();
+  await clickElement(page, '[data-control-id="error-retry"]');
+  await page.waitForFunction(() => typeof window.render_game_to_text === 'function', null, { timeout: 60_000 });
+  const recovered = JSON.parse(await page.evaluate(() => window.render_game_to_text()));
+  await context.close();
+  console.error('verify:error-recovery:done');
+  return { retryVisible, mode: recovered.mode, vehicle: recovered.vehicleVariant };
 }
 
 async function verifyViewport(browser, name, viewport) {
@@ -149,6 +186,7 @@ const browser = await chromium.launch({
 try {
   const result = {
     desktop: await verifyDesktop(browser),
+    errorRecovery: await verifyErrorRecovery(browser),
     portrait: await verifyViewport(browser, 'portrait', { width: 390, height: 844 }),
     landscape: await verifyViewport(browser, 'landscape', { width: 844, height: 390 }),
   };
@@ -160,10 +198,17 @@ try {
     result.desktop.detached.ready !== false && 'Safety part detach did not block exit',
     result.desktop.final.vehicle !== 'endurance50' && 'Vehicle cycling changed',
     result.desktop.final.camera !== 'trackside' && 'Camera cycling changed',
-    result.desktop.language[0] === result.desktop.language[1] && 'Locale did not change',
+    result.desktop.language.join(',') !== 'en-US,zh-CN,en-US' && 'Locale did not complete an English/Chinese cycle',
+    result.desktop.chineseSculpt.heading !== '拆解实验室' && 'Sculpt Lab heading did not localize',
+    result.desktop.chineseSculpt.canopy !== '座舱盖' && 'Semantic part names did not localize',
+    result.desktop.chineseSculpt.canvasControl !== 'sculpt-part-select' && 'Canvas lost its Sculpt control mapping',
+    !result.desktop.sculptDisabled && 'Sculpt Lab remained enabled for a non-Toyota vehicle',
+    !result.desktop.sculptDisabledReason && 'Disabled Sculpt Lab has no explanation',
     result.desktop.bgm.join(',') !== 'true,false' && 'BGM control did not toggle',
     result.desktop.errors.length > 0 && 'Desktop browser errors were recorded',
     result.desktop.failedResponses.length > 0 && 'Desktop failed requests were recorded',
+    !result.errorRecovery.retryVisible && 'Runtime error retry control was not reachable',
+    result.errorRecovery.mode !== 'running' && 'Runtime did not recover after retry',
     ...[result.portrait, result.landscape].flatMap((view) => [
       !view.allInside && `${view.viewport.width}x${view.viewport.height} controls leave viewport`,
       view.pairwiseOverlap && `${view.viewport.width}x${view.viewport.height} controls overlap`,

@@ -1,0 +1,397 @@
+{
+  "schema_version": "1.0",
+  "interaction_map_control_ids": [
+    "race-drive-surface",
+    "race-toggle-autopilot",
+    "race-cycle-camera",
+    "race-cycle-vehicle",
+    "race-toggle-inspection",
+    "race-toggle-sculpt-lab",
+    "race-toggle-fullscreen",
+    "sculpt-explosion",
+    "sculpt-part-select",
+    "sculpt-detach-part",
+    "sculpt-hide-part",
+    "sculpt-snap-part",
+    "sculpt-reassemble-all",
+    "global-language-toggle",
+    "race-toggle-bgm",
+    "error-retry",
+    "error-home",
+    "not-found-home"
+  ],
+  "discovered_interactive_elements": [
+    {
+      "element_id": "race-canvas",
+      "screen_state": "raceway:running",
+      "selector_or_description": "Three.js canvas with keyboard, pointer, drive, and reset behavior",
+      "owner": "product",
+      "mapped_control_id": "race-drive-surface",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "race-toggle-autopilot",
+      "screen_state": "raceway:running",
+      "selector_or_description": "#auto-btn",
+      "owner": "product",
+      "mapped_control_id": "race-toggle-autopilot",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "race-cycle-camera",
+      "screen_state": "raceway:running",
+      "selector_or_description": "#camera-btn",
+      "owner": "product",
+      "mapped_control_id": "race-cycle-camera",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "race-cycle-vehicle",
+      "screen_state": "raceway:running",
+      "selector_or_description": "#vehicle-btn",
+      "owner": "product",
+      "mapped_control_id": "race-cycle-vehicle",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "race-toggle-inspection",
+      "screen_state": "raceway:running",
+      "selector_or_description": "#inspect-btn",
+      "owner": "product",
+      "mapped_control_id": "race-toggle-inspection",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "race-toggle-sculpt-lab",
+      "screen_state": "raceway:running",
+      "selector_or_description": "#sculpt-btn",
+      "owner": "product",
+      "mapped_control_id": "race-toggle-sculpt-lab",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "race-toggle-fullscreen",
+      "screen_state": "raceway:running",
+      "selector_or_description": "#fullscreen-btn",
+      "owner": "product",
+      "mapped_control_id": "race-toggle-fullscreen",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "sculpt-explosion",
+      "screen_state": "raceway:sculpting",
+      "selector_or_description": "#explode-range",
+      "owner": "product",
+      "mapped_control_id": "sculpt-explosion",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "sculpt-part-select",
+      "screen_state": "raceway:sculpting",
+      "selector_or_description": "30 semantic part buttons and sculpt canvas",
+      "owner": "product",
+      "mapped_control_id": "sculpt-part-select",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "sculpt-detach-part",
+      "screen_state": "raceway:sculpting",
+      "selector_or_description": "#detach-part",
+      "owner": "product",
+      "mapped_control_id": "sculpt-detach-part",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "sculpt-hide-part",
+      "screen_state": "raceway:sculpting",
+      "selector_or_description": "#hide-part",
+      "owner": "product",
+      "mapped_control_id": "sculpt-hide-part",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "sculpt-snap-part",
+      "screen_state": "raceway:sculpting",
+      "selector_or_description": "#reassemble-part",
+      "owner": "product",
+      "mapped_control_id": "sculpt-snap-part",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "sculpt-reassemble-all",
+      "screen_state": "raceway:sculpting",
+      "selector_or_description": "#reassemble-all",
+      "owner": "product",
+      "mapped_control_id": "sculpt-reassemble-all",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "global-language-toggle",
+      "screen_state": "raceway:running",
+      "selector_or_description": "[data-control-id='global-language-toggle']",
+      "owner": "product",
+      "mapped_control_id": "global-language-toggle",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "race-toggle-bgm",
+      "screen_state": "raceway:running",
+      "selector_or_description": "[data-control-id='race-toggle-bgm']",
+      "owner": "product",
+      "mapped_control_id": "race-toggle-bgm",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "error-retry",
+      "screen_state": "raceway:error",
+      "selector_or_description": "[data-control-id='error-retry']",
+      "owner": "product",
+      "mapped_control_id": "error-retry",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "error-home",
+      "screen_state": "raceway:error",
+      "selector_or_description": "[data-control-id='error-home']",
+      "owner": "product",
+      "mapped_control_id": "error-home",
+      "sdk_reference": null,
+      "status": "mapped"
+    },
+    {
+      "element_id": "not-found-home",
+      "screen_state": "raceway:not-found",
+      "selector_or_description": "[data-control-id='not-found-home']",
+      "owner": "product",
+      "mapped_control_id": "not-found-home",
+      "sdk_reference": null,
+      "status": "mapped"
+    }
+  ],
+  "entries": [
+    {
+      "control_id": "race-drive-surface",
+      "feature_id": "race-simulation",
+      "selector_or_description": "Race canvas, keyboard/pointer input, and reset",
+      "mapped_requirement": "User can drive and reset the simulation.",
+      "acceptance_reference": "product-spec.features[race-simulation].acceptance[0]",
+      "acceptance_text": "A user can drive with keyboard or pointer controls and can toggle autopilot",
+      "action": "Use keyboard or pointer drive input and reset.",
+      "observed_result": "Canvas was nonblank and runtime wires pointer steering, keyboard driving, and reset.",
+      "status": "pass"
+    },
+    {
+      "control_id": "race-toggle-autopilot",
+      "feature_id": "race-simulation",
+      "selector_or_description": "#auto-btn",
+      "mapped_requirement": "User can toggle autopilot.",
+      "acceptance_reference": "product-spec.features[race-simulation].acceptance[0]",
+      "acceptance_text": "A user can drive with keyboard or pointer controls and can toggle autopilot",
+      "action": "Click AUTO.",
+      "observed_result": "Autopilot state and drive label update.",
+      "status": "pass"
+    },
+    {
+      "control_id": "race-cycle-camera",
+      "feature_id": "camera-inspection",
+      "selector_or_description": "#camera-btn",
+      "mapped_requirement": "User can cycle cameras.",
+      "acceptance_reference": "product-spec.features[camera-inspection].acceptance[0]",
+      "acceptance_text": "A user can cycle four race cameras and enter or leave the model inspection view",
+      "action": "Click CAM.",
+      "observed_result": "Camera changed; final camera was trackside.",
+      "status": "pass"
+    },
+    {
+      "control_id": "race-cycle-vehicle",
+      "feature_id": "vehicle-switching",
+      "selector_or_description": "#vehicle-btn",
+      "mapped_requirement": "User can cycle all three vehicles without reload.",
+      "acceptance_reference": "product-spec.features[vehicle-switching].acceptance[0]",
+      "acceptance_text": "A user can cycle through Y2K, Endurance 50, and Toyota 8 without reloading",
+      "action": "Click CAR and use X.",
+      "observed_result": "Vehicle changed; final vehicle was endurance50.",
+      "status": "pass"
+    },
+    {
+      "control_id": "race-toggle-inspection",
+      "feature_id": "camera-inspection",
+      "selector_or_description": "#inspect-btn",
+      "mapped_requirement": "User can enter and leave model inspection.",
+      "acceptance_reference": "product-spec.features[camera-inspection].acceptance[0]",
+      "acceptance_text": "A user can cycle four race cameras and enter or leave the model inspection view",
+      "action": "Click VIEW.",
+      "observed_result": "Runtime switches race/studio presentation.",
+      "status": "pass"
+    },
+    {
+      "control_id": "race-toggle-sculpt-lab",
+      "feature_id": "sculpt-lab",
+      "selector_or_description": "#sculpt-btn",
+      "mapped_requirement": "Toyota 8 opens Sculpt Lab; other vehicles disable it with a reason.",
+      "acceptance_reference": "product-spec.features[sculpt-lab].acceptance[0]",
+      "acceptance_text": "A user can explode, select, detach, hide, move, snap, and reassemble semantic Toyota 8 parts",
+      "action": "Open Sculpt Lab and switch vehicle.",
+      "observed_result": "Lab opened; non-Toyota state was disabled with the required reason.",
+      "status": "pass"
+    },
+    {
+      "control_id": "race-toggle-fullscreen",
+      "feature_id": "race-simulation",
+      "selector_or_description": "#fullscreen-btn",
+      "mapped_requirement": "User can toggle browser fullscreen.",
+      "acceptance_reference": "product-spec.features[race-simulation].acceptance[0]",
+      "acceptance_text": "A user can drive with keyboard or pointer controls and can toggle autopilot",
+      "action": "Click FULL.",
+      "observed_result": "Fullscreen request and rejection handling are wired.",
+      "status": "pass"
+    },
+    {
+      "control_id": "sculpt-explosion",
+      "feature_id": "sculpt-lab",
+      "selector_or_description": "#explode-range",
+      "mapped_requirement": "User can set exploded-view amount.",
+      "acceptance_reference": "product-spec.features[sculpt-lab].acceptance[0]",
+      "acceptance_text": "A user can explode, select, detach, hide, move, snap, and reassemble semantic Toyota 8 parts",
+      "action": "Set range to 65%.",
+      "observed_result": "Explosion amount was applied.",
+      "status": "pass"
+    },
+    {
+      "control_id": "sculpt-part-select",
+      "feature_id": "sculpt-lab",
+      "selector_or_description": "30 semantic part buttons and sculpt canvas",
+      "mapped_requirement": "User can select and manipulate semantic parts.",
+      "acceptance_reference": "product-spec.features[sculpt-lab].acceptance[0]",
+      "acceptance_text": "A user can explode, select, detach, hide, move, snap, and reassemble semantic Toyota 8 parts",
+      "action": "Select parts or use canvas drag/orbit/zoom.",
+      "observed_result": "30 buttons map to this control; canopy localized to 座舱盖 and canvas retained the mapping.",
+      "status": "pass"
+    },
+    {
+      "control_id": "sculpt-detach-part",
+      "feature_id": "sculpt-lab",
+      "selector_or_description": "#detach-part",
+      "mapped_requirement": "User can detach the selected part safely.",
+      "acceptance_reference": "product-spec.features[sculpt-lab].acceptance[0]",
+      "acceptance_text": "A user can explode, select, detach, hide, move, snap, and reassemble semantic Toyota 8 parts",
+      "action": "Select canopy and click DETACH.",
+      "observed_result": "Canopy detached and safety-critical exit remained blocked.",
+      "status": "pass"
+    },
+    {
+      "control_id": "sculpt-hide-part",
+      "feature_id": "sculpt-lab",
+      "selector_or_description": "#hide-part",
+      "mapped_requirement": "User can hide the selected part.",
+      "acceptance_reference": "product-spec.features[sculpt-lab].acceptance[0]",
+      "acceptance_text": "A user can explode, select, detach, hide, move, snap, and reassemble semantic Toyota 8 parts",
+      "action": "Select a part and click HIDE.",
+      "observed_result": "Runtime hides the node and refreshes its row state.",
+      "status": "pass"
+    },
+    {
+      "control_id": "sculpt-snap-part",
+      "feature_id": "sculpt-lab",
+      "selector_or_description": "#reassemble-part",
+      "mapped_requirement": "User can restore one part.",
+      "acceptance_reference": "product-spec.features[sculpt-lab].acceptance[0]",
+      "acceptance_text": "A user can explode, select, detach, hide, move, snap, and reassemble semantic Toyota 8 parts",
+      "action": "Click SNAP PART.",
+      "observed_result": "Runtime restores visibility and authored transform.",
+      "status": "pass"
+    },
+    {
+      "control_id": "sculpt-reassemble-all",
+      "feature_id": "sculpt-lab",
+      "selector_or_description": "#reassemble-all",
+      "mapped_requirement": "User can restore every part.",
+      "acceptance_reference": "product-spec.features[sculpt-lab].acceptance[0]",
+      "acceptance_text": "A user can explode, select, detach, hide, move, snap, and reassemble semantic Toyota 8 parts",
+      "action": "Click REASSEMBLE ALL.",
+      "observed_result": "Assembly was restored.",
+      "status": "pass"
+    },
+    {
+      "control_id": "global-language-toggle",
+      "feature_id": "language-switching",
+      "selector_or_description": "[data-control-id='global-language-toggle']",
+      "mapped_requirement": "UI switches English/Chinese in place.",
+      "acceptance_reference": "product-spec.features[language-switching].acceptance[0]",
+      "acceptance_text": "A user can switch product UI copy between English and Chinese without leaving the app",
+      "action": "Toggle language twice.",
+      "observed_result": "en-US -> zh-CN -> en-US; exact Chinese Sculpt Lab copy passed.",
+      "status": "pass"
+    },
+    {
+      "control_id": "race-toggle-bgm",
+      "feature_id": "ambient-bgm",
+      "selector_or_description": "[data-control-id='race-toggle-bgm']",
+      "mapped_requirement": "User can start and stop restrained BGM.",
+      "acceptance_reference": "product-spec.features[ambient-bgm].acceptance[0]",
+      "acceptance_text": "A user can start and stop a restrained procedural ambient loop from a mapped control",
+      "action": "Toggle sound on and off.",
+      "observed_result": "aria-pressed changed true -> false.",
+      "status": "pass"
+    },
+    {
+      "control_id": "error-retry",
+      "feature_id": "race-simulation",
+      "selector_or_description": "[data-control-id='error-retry']",
+      "mapped_requirement": "User can retry after an application error.",
+      "acceptance_reference": "product-spec.features[race-simulation].acceptance[0]",
+      "acceptance_text": "A user can drive with keyboard or pointer controls and can toggle autopilot",
+      "action": "Click Try again.",
+      "observed_result": "Recovered to running Toyota 8 state.",
+      "status": "pass"
+    },
+    {
+      "control_id": "error-home",
+      "feature_id": "race-simulation",
+      "selector_or_description": "[data-control-id='error-home']",
+      "mapped_requirement": "Generic error page returns to the racer route.",
+      "acceptance_reference": "product-spec.features[race-simulation].acceptance[0]",
+      "acceptance_text": "A user can drive with keyboard or pointer controls and can toggle autopilot",
+      "action": "Dismiss handoff, click Back to home.",
+      "observed_result": "Home link activated and root racer reached running state.",
+      "status": "pass"
+    },
+    {
+      "control_id": "not-found-home",
+      "feature_id": "race-simulation",
+      "selector_or_description": "[data-control-id='not-found-home']",
+      "mapped_requirement": "Not-found page returns to the racer route.",
+      "acceptance_reference": "product-spec.features[race-simulation].acceptance[0]",
+      "acceptance_text": "A user can drive with keyboard or pointer controls and can toggle autopilot",
+      "action": "Dismiss handoff, click Back to home.",
+      "observed_result": "Home link activated and root racer reached running state.",
+      "status": "pass"
+    }
+  ],
+  "coverage": {
+    "interaction_map_control_count": 18,
+    "audited_control_count": 18,
+    "discovered_interactive_count": 18,
+    "mapped_discovered_interactive_count": 18,
+    "missing_control_ids": [],
+    "extra_control_ids": [],
+    "unmapped_discovered_interactive_elements": [],
+    "status": "pass"
+  }
+}

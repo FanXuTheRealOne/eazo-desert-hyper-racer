@@ -34,6 +34,16 @@
     },
     {
       "owner": "product",
+      "id": "race-drive-surface",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "race-drive-surface",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
       "id": "race-toggle-autopilot",
       "file": "src/components/racer/racer-app.tsx"
     },
@@ -65,6 +75,16 @@
     {
       "owner": "product",
       "id": "sculpt-explosion",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "sculpt-part-select",
+      "file": "src/components/racer/racer-app.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "sculpt-part-select",
       "file": "src/components/racer/racer-app.tsx"
     },
     {

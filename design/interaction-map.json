@@ -2,6 +2,17 @@
   "schema_version": "1.0",
   "controls": [
     {
+      "id": "race-drive-surface",
+      "screen": "raceway",
+      "control_type": "gesture_surface",
+      "label": { "en-US": "Drive and reset", "zh-CN": "驾驶与重置" },
+      "feature_id": "race-simulation",
+      "action": "Use keyboard and pointer input to accelerate, brake, steer, and reset the race",
+      "destination": "raceway:running",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "running" },
+      "acceptance": "Keyboard and pointer driving update the existing simulation, while reset restores its initial state"
+    },
+    {
       "id": "race-toggle-autopilot",
       "screen": "raceway",
       "control_type": "button",
@@ -77,6 +88,17 @@
       "destination": "raceway:sculpting",
       "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
       "acceptance": "All detachable parts move continuously between assembled and exploded positions"
+    },
+    {
+      "id": "sculpt-part-select",
+      "screen": "raceway",
+      "control_type": "gesture_surface",
+      "label": { "en-US": "Select and move component", "zh-CN": "选择并移动组件" },
+      "feature_id": "sculpt-lab",
+      "action": "Select a semantic part from the tree or canvas, drag a detached part, orbit empty space, and zoom",
+      "destination": "raceway:sculpting",
+      "destination_reference": { "type": "product_screen_state", "screen_id": "raceway", "state": "sculpting" },
+      "acceptance": "The selected component and tree row update, while canvas gestures manipulate the sculpt view"
     },
     {
       "id": "sculpt-detach-part",

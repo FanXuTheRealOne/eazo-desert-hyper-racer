@@ -35,6 +35,7 @@ function uiCopy(key) {
 export function startRacer() {
 if (started) return;
 started = true;
+try {
 
 const canvas = document.querySelector('#race-canvas');
 if (!canvas) throw new Error('Racer canvas is not mounted');
@@ -384,8 +385,17 @@ function setInspecting(enabled, forcedView) {
   updateUI();
 }
 
+function getTranslatedPartLabels() {
+  try {
+    return JSON.parse(ui.partTree.dataset.partLabels || '{}');
+  } catch {
+    return {};
+  }
+}
+
 function refreshSculptUI() {
   const active = sculptLab.state.active;
+  canvas.dataset.controlId = active ? 'sculpt-part-select' : 'race-drive-surface';
   ui.sculptPanel.hidden = !active;
   document.body.classList.toggle('sculpting', active);
   ui.sculptButton.disabled = state.vehicleVariant !== 'toyota8';
@@ -393,15 +403,17 @@ function refreshSculptUI() {
   if (!active) return;
 
   const parts = sculptLab.listParts().filter((part) => part.detachable);
+  const partLabels = getTranslatedPartLabels();
   ui.partTree.replaceChildren(...parts.map((part) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.partId = part.id;
+    button.dataset.controlId = 'sculpt-part-select';
     button.setAttribute('role', 'treeitem');
     button.classList.toggle('is-selected', part.id === sculptLab.state.selectedId);
     button.classList.toggle('is-detached', !part.attached || !part.visible);
     const name = document.createElement('span');
-    name.textContent = part.id.replaceAll('-', ' ').toUpperCase();
+    name.textContent = partLabels[part.id] ?? part.id.replaceAll('-', ' ').toUpperCase();
     const status = document.createElement('small');
     status.textContent = part.safetyCritical ? uiCopy('safety') : part.attached ? uiCopy('locked') : uiCopy('free');
     button.append(name, status);
@@ -409,7 +421,9 @@ function refreshSculptUI() {
   }));
 
   const selected = sculptLab.state.selectedId;
-  ui.selectedPart.textContent = selected ? selected.replaceAll('-', ' ').toUpperCase() : uiCopy('noPart');
+  ui.selectedPart.textContent = selected
+    ? partLabels[selected] ?? selected.replaceAll('-', ' ').toUpperCase()
+    : uiCopy('noPart');
   ui.explodeRange.value = String(Math.round(sculptLab.state.explosion * 100));
   ui.explodeValue.textContent = `${String(Math.round(sculptLab.state.explosion * 100)).padStart(3, '0')}%`;
   const ready = canExitSculptLab(sculptLab.state.runtime);
@@ -745,4 +759,8 @@ requestAnimationFrame(() => {
   window.__SOL_READY__ = true;
   window.setTimeout(() => ui.loading.classList.add('is-hidden'), testMode ? 40 : 520);
 });
+} catch (error) {
+  started = false;
+  throw error;
+}
 }

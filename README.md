@@ -73,6 +73,7 @@ Sculpt Lab 支持爆炸视图、语义零件树、点击选择、拖拽移动、
 - `/?studio=1&vehicle=toyota8&view=reference`：Toyota 8 参考匹配视角
 - `/?vehicle=toyota8&lab=1`：直接进入 Toyota 8 Sculpt Lab
 - `/?test=1`：关闭真实时间物理，只通过 `window.advanceTime(ms)` 固定步进
+- `/?runtimeError=1`：一次性触发可恢复启动错误，用于检查错误页和重试流程
 
 页面暴露：
 

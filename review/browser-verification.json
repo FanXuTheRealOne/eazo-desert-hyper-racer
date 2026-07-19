@@ -8,10 +8,18 @@
     "safety_detach_blocked_exit": true,
     "final_vehicle": "endurance50",
     "final_camera": "trackside",
-    "language_cycle": ["zh-CN", "en-US"],
+    "language_cycle": ["en-US", "zh-CN", "en-US"],
+    "chinese_sculpt_heading": "拆解实验室",
+    "chinese_canopy_label": "座舱盖",
+    "disabled_sculpt_reason_present": true,
     "bgm_cycle": ["on", "off"],
     "console_errors": [],
     "failed_responses": []
+  },
+  "error_recovery": {
+    "retry_visible": true,
+    "recovered_mode": "running",
+    "recovered_vehicle": "toyota8"
   },
   "mobile": [
     {
@@ -29,7 +37,7 @@
   ],
   "canvas_signal": {
     "y_min": 16,
-    "y_average": 119.67,
+    "y_average": 118.591,
     "y_max": 235,
     "nonblank": true
   },
